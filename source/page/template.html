@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qian Chen for Maryland Labor ELMo · UX Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout and spacing from the Figma file "Qian Chen for Think of Us".
+     Colors from the Maryland Web Design System theme (designsystem.maryland.gov, Foundation / Colors).
+     Every text pair checked at WCAG AA or better. */
+  --md-primary:#005EA2; --md-primary-vivid:#0050D8; --md-primary-dark:#1A4480; --md-primary-darker:#162E51;
+  --md-primary-lighter:#D9E8F6; --md-primary-lightest:#EFF6FB; --md-secondary:#E41D3D;
+  --md-gold-light:#FFBE2E; --md-gold-darker:#5C410A; --md-warning-lighter:#FAF3D1;
+  --bg-page:#FFFFFF; --bg-hero:var(--md-primary-darker); --bg-subtle:#F0F0F0; --bg-accent-soft:var(--md-primary-lightest); --bg-partial-soft:var(--md-warning-lighter);
+  --text:#1B1B1B; --muted:#565C65; --inverse:#FFFFFF; --inverse-muted:var(--md-primary-lighter); --partial:var(--md-gold-darker);
+  --border:#DFE1E2; --border-strong:var(--md-primary-dark); --border-partial:var(--md-gold-light); --focus:var(--md-primary-vivid);
+  --font:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg-page);color:var(--text);font:400 16px/1.6 var(--font)}
+img{max-width:100%;display:block}
+a{color:var(--text);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1168px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.label{font-size:14px;font-weight:500;line-height:1.4;color:var(--muted)}
+.lede{font-size:18px;color:var(--muted);max-width:64ch}
+section{padding:48px 0}
+.chapter{background:var(--bg-subtle);border-left:6px solid var(--md-secondary);text-align:center;padding:20px 40px;font-size:22px;font-weight:700;line-height:1.3;margin:0 0 32px;display:inline-block}
+.sec-head{display:grid;gap:24px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1.2 var(--font);padding:12px 20px;border-radius:4px;text-decoration:none;border:1.5px solid var(--text);color:var(--text);background:transparent;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--md-primary);border-color:var(--md-primary);color:#fff}
+.herowrap .btn.solid{background:var(--md-primary-darker);border-color:var(--md-primary-darker)}
+.btn:hover{filter:brightness(1.15)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* hero */
+.herowrap{--focus:var(--md-gold-light);background:var(--bg-hero);color:var(--inverse);border-bottom:6px solid var(--md-gold-light)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0 0}
+.top .who{font-weight:500;font-size:15px}
+.top nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;font-weight:500}
+.top nav a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.top nav a:hover{border-color:#fff}
+.hero{padding:48px 0 64px;display:grid;grid-template-columns:minmax(0,767fr) minmax(280px,309fr);gap:24px 40px;align-items:start}
+.hero h1{grid-column:1/-1;font-size:clamp(38px,5.2vw,60px);line-height:1.1;letter-spacing:-.02em;color:#fff}
+.anim-col{display:grid;gap:10px;justify-items:start}
+.intake{background:#fff;color:var(--text);border-radius:8px;padding:24px 22px;display:grid;gap:14px}
+.intake dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:baseline}
+.intake dt{font-size:14px;font-weight:500;color:var(--muted)}
+.intake dd{margin:0;font-size:15px}
+.intake dd.role{font-size:17px;font-weight:500}
+.intake .pw{font-size:16px}
+.ldr-ctls{display:flex;gap:8px}
+/* 32px round icon buttons: above the 24px WCAG 2.5.8 target minimum; icon #D9E8F6 on #162E51 is ~10.9:1 */
+.ldr-ctl{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--inverse-muted);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.ldr-ctl svg{width:14px;height:14px;fill:currentColor;display:block}
+.ldr-ctl svg[hidden]{display:none}
+.ldr-ctl:hover:not(:disabled){color:#fff;border-color:#fff;background:rgba(255,255,255,.12)}
+.ldr-ctl:focus-visible{outline:3px solid var(--md-gold-light);outline-offset:2px;border-radius:50%}
+.ldr-ctl:disabled{opacity:.35;cursor:default}
+
+/* hero animation: pen-and-ink Baltimore rowhouses drawn in many lines at a time, then a flamingo, a crab and an oriole */
+.ldr{position:relative;width:100%;overflow:hidden}
+.ldr svg{display:block;width:100%;height:auto}
+.ldr .ink,.ldr .sk{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.ldr .ink.h{stroke-width:1;opacity:.72}
+.ldr .sk{stroke-width:1;opacity:.3;stroke-dasharray:3 5}
+.ldr .glass{fill:#FFBE2E;fill-opacity:0}
+.ldr .marble{fill:#fff;fill-opacity:0}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{border:1px solid var(--border);border-radius:10px;padding:24px 22px;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px}
+.proj ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;display:grid;gap:6px;align-content:start}
+.proj .btn{justify-self:start;margin-top:10px}
+
+/* matcher */
+.matcher{display:grid;grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:24px;align-items:start}
+.needs{display:grid;gap:8px;position:sticky;top:16px}
+.need{width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 14px 16px 20px;cursor:pointer;color:var(--text);font:500 15px/1.4 var(--font);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;transition:border-color .15s,background .15s}
+.need:hover{border-color:var(--text)}
+.need[aria-selected="true"]{border-color:var(--md-primary);background:var(--bg-accent-soft);box-shadow:inset 4px 0 0 var(--md-primary)}
+.pill{font-size:13px;font-weight:500;line-height:1.35;padding:4px 11px;border-radius:999px;white-space:nowrap;background:var(--bg-accent-soft);color:var(--md-primary-darker);border:1px solid var(--md-primary-lighter)}
+.pill.partial{background:var(--bg-partial-soft);color:var(--partial);border-color:var(--border-partial)}
+.panel{border:1px solid var(--border);border-radius:12px;padding:28px;display:grid;gap:22px;min-height:560px}
+.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.panel-head .titles{display:grid;gap:10px}
+.panel-head .label{font-size:13px}
+.panel-head h3{font-size:26px;line-height:1.15;max-width:30ch}
+.quoteline{font-size:15px;line-height:1.55;color:var(--muted);border-left:3px solid var(--border);padding-left:15px}
+.why{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.why li{display:grid;grid-template-columns:148px 1fr;gap:12px;align-items:start;font-size:16px}
+.src{font-size:14px;font-weight:500;padding:4px 8px;border-radius:4px;background:var(--bg-subtle);border:1px solid var(--border);color:var(--muted);white-space:nowrap;text-align:center}
+figure{margin:0;display:grid;gap:8px}
+figure .frame{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+figcaption,.caption{font-size:13px;line-height:1.4;color:var(--muted)}
+.zoom{all:unset;cursor:zoom-in;display:block}
+.zoom:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:8px}
+.frame.crop img{width:100%;height:var(--h,290px);object-fit:cover;object-position:var(--pos,50% 0)}
+@media (max-width:520px){.frame.crop img{height:auto;max-height:var(--h,290px)}}
+.panel-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+.embed{display:grid;gap:8px}
+.embed iframe{display:block;width:100%;height:640px;border:1px solid var(--border);border-radius:8px;background:var(--md-primary-lightest)}
+.embed .poster{display:none}
+.embed .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.embed .cap a{font-weight:500;color:var(--text)}
+@media (max-width:760px){.embed iframe{display:none}.embed .poster{display:block}}
+/* the journey map stays interactive on small screens too */
+@media (max-width:760px){.embed.live iframe{display:block;height:560px}.embed.live .poster{display:none}}
+.embed .cap-links{display:flex;gap:16px;flex-wrap:wrap}
+/* 0781 flow */
+.flow{background:var(--bg-subtle);border-radius:8px;padding:16px;display:grid;gap:12px}
+.flow .note{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px 6px;text-align:center;font-size:13px;font-weight:500;line-height:1.3;display:grid;place-items:center}
+.findings{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.finding{border-radius:6px;padding:10px 12px;border:1px solid;display:grid;gap:2px;font-size:13px;line-height:1.35}
+.finding b{font-size:15px}
+.finding.ok{background:var(--bg-accent-soft);border-color:var(--border-strong)}
+.finding.fix{background:var(--bg-partial-soft);border-color:var(--partial)}
+
+/* concept */
+.concept{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.concept-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap}
+.concept-body{padding:14px;display:grid;gap:10px;background:var(--bg-subtle)}
+.item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.item-top b{font-weight:600}
+.conf{font-size:13px;font-weight:500}
+.conf.lo{color:var(--partial)}
+.item p{font-size:14px;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{font:600 13px var(--font);padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+.acts button:hover{border-color:var(--text)}
+.acts button[aria-pressed="true"]{background:var(--md-primary);border-color:var(--md-primary);color:#fff}
+.item p b{color:var(--text)}
+.item[hidden]{display:none}
+.item[data-state="accepted"]{border-color:var(--text)}
+.item[data-state="dismissed"]{opacity:.55}
+.item .status{font-size:13px;font-weight:600}
+
+/* role map */
+.rolemap{border:1px solid var(--border);border-radius:12px;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.rolemap h3{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.rolemap ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rolemap li{border:1px solid var(--border);border-radius:8px;padding:16px;display:grid;gap:6px;font-size:14px;line-height:1.4}
+.rolemap li span{color:var(--muted)}
+.rolemap .cm li{background:var(--bg-accent-soft);border-color:var(--border-strong)}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:minmax(0,680fr) minmax(0,420fr);gap:20px}
+blockquote{margin:0;background:var(--bg-subtle);border-radius:10px;padding:24px;display:grid;gap:16px;align-content:space-between}
+blockquote p{font-size:21px;line-height:1.35;font-weight:500}
+blockquote.big p{font-size:26px}
+blockquote footer{font-size:14px;color:var(--muted)}
+.stack{display:grid;gap:20px}
+
+/* letter */
+.letter{display:grid;grid-template-columns:minmax(0,772fr) minmax(260px,300fr);gap:48px}
+.letter .body{display:grid;gap:16px;font-size:18px;align-content:start}
+.sig{font-size:28px;font-weight:700;line-height:1.2}
+.contact{border:1px solid var(--border);border-radius:10px;padding:22px;display:grid;gap:12px;align-content:start;align-self:start;font-size:15px}
+.contact .loc{color:var(--muted)}
+footer.page{padding:24px 0 40px;border-top:1px solid var(--border);font-size:13px;line-height:1.4;color:var(--muted)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,14,12,.82)}
+dialog img{max-height:88vh;width:auto;border-radius:6px;background:#fff}
+dialog .close{position:absolute;top:8px;right:8px}
+
+@media (prefers-reduced-motion:no-preference){
+  .panel > *{animation:rise .32s ease both}
+  @keyframes rise{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .hero h1{order:-1}
+  .matcher{grid-template-columns:1fr}
+  .needs{position:static;display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .need{min-width:240px;scroll-snap-align:start}
+  .projects,.rolemap,.quotes,.letter{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .chapter{display:block}
+  .panel{padding:20px;min-height:0}
+  .panel-head{flex-direction:column-reverse;gap:12px}
+  .panel-head h3{font-size:22px}
+  .why li{grid-template-columns:1fr;gap:6px}
+  .src{justify-self:start}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  blockquote.big p{font-size:21px}
+  .top nav{gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="herowrap"><div class="wrap">
+<header class="top">
+  <span class="who">Qian Chen</span>
+  <nav aria-label="Page sections">
+    <a href="#work">My work</a>
+    <a href="#match">The match</a>
+    <a href="#letter">Cover letter</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="anim-col">
+    <div class="ldr" id="ldr" role="img" aria-label="Animation: a faint pencil sketch of three Baltimore rowhouses is quickly inked in, down to the brick, the arched windows and the white marble stoops. Then the windows light up, a pink lawn flamingo pops up from the shrubs, a crab scuttles onto the sidewalk, and an oriole lands on the cornice and sings, while a Maryland flag unfurls on a pole on the right and keeps flowing in the wind for a few seconds.">
+      <div aria-hidden="true">{{STAGE}}</div>
+    </div>
+    <div class="ldr-ctls" role="group" aria-label="Animation controls">
+      <button class="ldr-ctl" id="ldrPlay" type="button" aria-label="Play animation" title="Play">
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>
+        <svg class="i-replay" viewBox="0 0 16 16" aria-hidden="true" focusable="false" hidden><path d="M8 2.6V.6L4.4 3.6 8 6.6v-2a3.6 3.6 0 1 1-3.6 3.6H2.6A5.4 5.4 0 1 0 8 2.6z"/></svg>
+      </button>
+      <button class="ldr-ctl" id="ldrPause" type="button" aria-label="Pause animation" title="Pause">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.4 3h2.6v10H4.4zM9 3h2.6v10H9z"/></svg>
+      </button>
+    </div>
+  </div>
+  <aside class="intake" aria-label="Application summary">
+    <span class="label">Application for UX Lead, Electronic Licensing Modernization (ELMo), Maryland Department of Labor</span>
+    <dl>
+      <dt>Who</dt><dd>Qian Chen</dd>
+      <dt>Role</dt><dd class="role">UX Lead</dd>
+      <dt>Based in</dt><dd>Baltimore, MD</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn solid" href="https://qcdesigns.me">Portfolio</a>
+      <a class="btn" href="https://www.linkedin.com/in/qcdesigns/">LinkedIn</a>
+    </div>
+    <p class="pw">Portfolio password: UX!2023</p>
+  </aside>
+  <h1>Design for systemic change</h1>
+</div>
+</div></div>
+
+<main class="wrap">
+<section id="work">
+  <div class="chapter">My work</div>
+  <div class="sec-head"><h2>🏛️ Three public-interest systems</h2></div>
+  <div class="projects">
+    <article class="proj">
+      <span class="label">VA.gov · Disability benefits</span>
+      <h3>Trauma-informed redesign of the mental health claim form</h3>
+      <ul>
+        <li>Co-ran concept testing of VA Form 21-0781 with 9 Veterans, using trauma-informed protocols</li>
+        <li>Found that "optional" rarely feels optional when benefits are at stake</li>
+        <li>Used Github Co-pilot AI to identify data inconsistencies.</li>
+      </ul>
+      <a class="btn solid" href="{{VA_DECK}}"{{VA_DECK_ATTR}}>Research deck</a>
+    </article>
+    <article class="proj">
+      <span class="label">Mentor Collective · Higher ed</span>
+      <h3>Helping students succeed via 180,000+ mentorships</h3>
+      <ul>
+        <li>Journey maps for mentors and mentees, including what happens when one side goes silent</li>
+        <li>100+ tasks and trainings shipped, rated 4.8/5 by 5,000+ participants</li>
+      </ul>
+      <a class="btn solid" href="https://qcdesigns.me/p/022d282b">Full case study</a>
+    </article>
+    <article class="proj">
+      <span class="label">farmers.gov · USDA</span>
+      <h3>Preventing another Dust Bowl via conservation support</h3>
+      <ul>
+        <li>Interviewed field and programs staff to learn why producers arrived unprepared</li>
+        <li>Proposed a step-by-step tool and a simpler navigation: Fund, Manage, Conserve</li>
+      </ul>
+      <a class="btn solid" href="https://qcdesigns.me/p/NRCS-USDA">Full case study</a>
+    </article>
+  </div>
+</section>
+
+<section id="match">
+  <div class="chapter">Why I'm a fit</div>
+  <div class="sec-head">
+    <h2>🧭 Your requirements, matched to my evidence</h2>
+    <p class="lede">I set this up the way I'd set up a service blueprint: each requirement from the posting, the evidence behind it, and where it came from.</p>
+  </div>
+  <div class="matcher">
+    <div class="needs" role="tablist" aria-label="ELMo UX Lead requirements" aria-orientation="vertical" id="needs"></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="sec-head"><h2>💬 From people I've worked with</h2></div>
+  <div class="quotes">
+    <blockquote class="big">
+      <p>"I really appreciate your perceptive sense of the broader challenges and gaps in terms of program and project leadership. To design the team and to design the program is to create the conditions for better outcomes!"</p>
+      <footer>Human-centered design teammate, VA.gov Disability Benefits team</footer>
+    </blockquote>
+    <div class="stack">
+      <blockquote>
+        <p>“Qian’s work in Figma was really comprehensive and help us stay aligned and process the potential impact of changes along the way.”</p>
+        <footer>Sprint retro kudos, VA.gov team</footer>
+      </blockquote>
+      <blockquote>
+        <p>"This new flow works seamlessly."</p>
+        <footer>Program manager, Mentor Collective</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="letter">
+    <div class="body">
+      <h2>✉️ A note to the team</h2>
+      <p>Dear Maryland Labor team,</p>
+      <p>I live in Baltimore, and I care about how this city works for the people in it, from volunteering at the Maryland SPCA to supporting local farms that tackle food insecurity.</p>
+      <p>For many Marylanders, a license is the step between their training and their paycheck. When applying or renewing is confusing, people lose time they can't afford, and it creates more work for the Board staff helping them. ELMo is the kind of work I've been doing for years: mapping complicated processes with the people who use them and the staff who run them.</p>
+      <p>I've spent 10+ years in design, from start-ups to government, including projects with USDA, the National Institutes of Health and the VA. At USDA, I interviewed field staff to learn why farmers arrived at conservation visits unprepared, then redesigned the process upstream. At the VA, I ran trauma-informed research with Veterans filing disability claims, where the form's rules decide what people receive.</p>
+      <p>I work end to end, from discovery research and service blueprints to mobile-first, accessible design (508 and WCAG 2.2) and design systems. I also build interactive prototypes with AI tools and front-end code, including this page and the prototype in it.</p>
+      <p>I'd love to bring that to ELMo, so that getting or renewing a license is clear for applicants, licensees, businesses and Board staff alike.</p>
+      <p>Thank you for reading. I'd welcome the chance to talk.</p>
+      <p class="sig">Qian Chen</p>
+    </div>
+    <aside class="contact" aria-label="Contact">
+      <span class="label">Contact</span>
+      <a href="mailto:hello@qcdesigns.me">hello@qcdesigns.me</a>
+      <a href="https://qcdesigns.me">qcdesigns.me</a>
+      <span class="loc">Baltimore, MD</span>
+    </aside>
+  </div>
+</section>
+
+<footer class="page">Project details summarize my own work and team research reports. Screens and maps come from my own case studies. Colors follow the Maryland Web Design System palette. The rowhouse drawing is my own illustration.</footer>
+</main>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button class="btn solid close" id="lbClose" type="button">Close</button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<template id="flow0781">
+  <figure>
+    <div class="flow">
+      <p class="note">VA Form 21-0781 Mental Health flow tested in a high-fidelity prototype, 90-minute sessions</p>
+      <ol class="steps" aria-label="Form steps">
+        <li>0781 choice</li><li>Traumatic events</li><li>Behavioral changes</li><li>0781 review</li><li>Medical records</li><li>Supporting docs</li><li>Review &amp; submit</li>
+      </ol>
+      <div class="findings">
+        <div class="finding ok"><b>8 of 9</b>understood their options at the choice page</div>
+        <div class="finding fix"><b>None</b>found how to delete a police report in an event</div>
+        <div class="finding fix"><b>7 of 9</b>saw skipping a section as unsafe</div>
+        <div class="finding fix"><b>6 of 9</b>completed opt-out from the 0781 review</div>
+        <div class="finding fix"><b>4 of 6</b>completed opt-out at final review</div>
+      </div>
+    </div>
+    <figcaption>Findings from round 2 concept testing, March 2025. Blue worked as designed, orange needed redesign.</figcaption>
+  </figure>
+</template>
+
+<template id="plain">
+  <figure>
+    <div class="concept">
+      <div class="concept-bar"><span class="label">Concept sketch · License application update</span>
+        <div class="acts" role="group" aria-label="Choose a version"><button type="button" data-view="before" aria-pressed="false">Before: agency wording</button><button type="button" data-view="after" aria-pressed="true">After: plain language</button></div></div>
+      <div class="concept-body">
+        <div class="item" data-v="before" hidden>
+          <div class="item-top"><b>Notice of Incomplete Application</b><span class="conf lo">Status: Deficient</span></div>
+          <p>Pursuant to applicable statutes and regulations of the Board, the above-referenced application for licensure has been deemed incomplete. Processing shall be suspended pending receipt of all required documentation. Failure to submit the deficient items within the prescribed period may result in the application being deemed abandoned.</p>
+        </div>
+        <div class="item" data-v="after">
+          <div class="item-top"><b>We need one more document to finish your license application</b><span class="conf lo">Waiting on you</span></div>
+          <p><b>What's missing:</b> proof of liability insurance for your home improvement business.</p>
+          <p><b>Where your application stands:</b> Step 2 of 4, Board staff review. Review is paused until we get the document.</p>
+          <p><b>What comes next:</b> upload it from your phone or computer by <b>March 14</b>. We'll restart review within 2 business days. If you need more time or help, contact the Board office.</p>
+        </div>
+      </div>
+    </div>
+    <figcaption>Each update tells applicants what's required, where their application stands, and what comes next, in words that work on a phone. Example data only, not a real Maryland notice.</figcaption>
+  </figure>
+</template>
+
+<script type="application/json" id="needsData">{{NEEDS}}</script>
+<script>
+/* ---------- matcher ---------- */
+(function(){
+  var needs=JSON.parse(document.getElementById('needsData').textContent);
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var list=document.getElementById('needs'), panel=document.getElementById('panel');
+  function fig(im){
+    return '<figure><button class="zoom" type="button" data-src="'+esc(im.src)+'" aria-label="Enlarge: '+esc(im.alt)+'"><div class="frame'+(im.crop?' crop':'')+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt)+'" loading="lazy"></div></button><figcaption>'+esc(im.cap)+'</figcaption></figure>';
+  }
+  function embed(e){
+    if(!e) return '';
+    return '<figure class="embed'+(e.live?' live':'')+'"><iframe src="'+esc(e.src)+'" title="'+esc(e.title)+'" loading="lazy"></iframe>'+
+      '<div class="poster frame"><img src="'+esc(e.poster)+'" alt="'+esc(e.posterAlt)+'" loading="lazy"></div>'+
+      '<figcaption class="cap"><span>'+esc(e.cap)+'</span><span class="cap-links"><a href="'+esc(e.src)+'" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a>'+
+      (e.pdf?'<a href="'+esc(e.pdf)+'" download target="_blank" rel="noopener">Download the journey map (PDF)</a>':'')+'</span></figcaption></figure>';
+  }
+  function btns(b){
+    if(!b||!b.length) return '';
+    return '<div class="btns">'+b.map(function(x,i){return '<a class="btn'+(i===0?' solid':'')+'" href="'+esc(x.href)+'"'+(x.todo?' aria-disabled="true" title="Link to be added"':' target="_blank" rel="noopener"')+'>'+esc(x.label)+(x.todo?'':'<span class="sr"> (opens in a new tab)</span>')+'</a>';}).join('')+'</div>';
+  }
+  needs.forEach(function(n,i){
+    var b=document.createElement('button');
+    b.className='need'; b.type='button'; b.id='tab-'+i; b.setAttribute('role','tab'); b.setAttribute('aria-controls','panel');
+    b.innerHTML='<span>'+esc(n.name)+'</span><span class="pill'+(n.partial?' partial':'')+'">'+esc(n.listPill)+'</span>';
+    b.addEventListener('click',function(){select(i);});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();select((i+1)%needs.length,true);}
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();select((i-1+needs.length)%needs.length,true);}
+    });
+    list.appendChild(b);
+  });
+  function select(i,focus){
+    var n=needs[i];
+    [].forEach.call(list.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+    if(focus){list.children[i].focus();list.children[i].scrollIntoView({block:'nearest',inline:'nearest'});}
+    panel.setAttribute('aria-labelledby','tab-'+i);
+    var tpl=n.template?document.getElementById(n.template).innerHTML:'';
+    panel.innerHTML=
+      '<div class="panel-head"><div class="titles"><span class="label">Your requirement · '+esc(n.name)+'</span><h3>'+esc(n.title)+'</h3></div>'+
+      '<span class="pill'+(n.partial?' partial':'')+'">'+esc(n.panelPill)+'</span></div>'+
+      btns(n.buttons)+
+      '<p class="quoteline">From the posting: "'+esc(n.quote)+'"</p>'+
+      '<div style="display:grid;gap:12px"><span class="label">Why this matches</span><ul class="why">'+
+        n.why.map(function(w){return '<li><span class="src">'+esc(w[0])+'</span><span>'+esc(w[1])+'</span></li>';}).join('')+'</ul></div>'+
+      embed(n.embed)+(n.images||[]).map(fig).join('')+tpl+
+      '<p class="panel-foot">Match '+(i+1)+' of '+needs.length+'. Use the arrow keys or pick another requirement.</p>';
+  }
+  select(0);
+  panel.addEventListener('click',function(e){
+    var v=e.target.closest('[data-view]');
+    if(v){var box=v.closest('.concept');
+      [].forEach.call(box.querySelectorAll('[data-view]'),function(x){x.setAttribute('aria-pressed',x===v?'true':'false');});
+      [].forEach.call(box.querySelectorAll('[data-v]'),function(x){x.hidden=x.dataset.v!==v.dataset.view;});return;}
+    var a=e.target.closest('[data-act]');
+    if(a){var item=a.closest('.item'),k=a.dataset.act;item.dataset.state=k==='edit'?'open':k;
+      var s=item.querySelector('.status');if(!s){s=document.createElement('span');s.className='status';item.appendChild(s);}
+      s.textContent=k==='accepted'?'Added to the plan by the responder.':k==='dismissed'?'Dismissed by the responder. Logged so the team can review AI quality.':'Opened for editing. The responder rewrites it in their own words.';return;}
+    var d=e.target.closest('a[aria-disabled="true"]'); if(d) e.preventDefault();
+  });
+  document.addEventListener('click',function(e){
+    var d=e.target.closest('a[aria-disabled="true"]'); if(d){e.preventDefault();return;}
+    var z=e.target.closest('.zoom'); if(!z) return;
+    var lb=document.getElementById('lb'),im=document.getElementById('lbImg');
+    im.src=z.dataset.src; im.alt=z.querySelector('img').alt; if(lb.showModal) lb.showModal();
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){document.getElementById('lb').close();});
+  document.getElementById('lb').addEventListener('click',function(e){if(e.target.id==='lb')e.target.close();});
+})();
+
+/* ---------- hero animation ---------- */
+(function(){
+  var root=document.getElementById('ldr'), svg=root.querySelector('svg');
+  var $=function(id){return document.getElementById(id);};
+  var INK0=.25, INK_D=3, INK_END=INK0+INK_D, FLAG=INK_END+.05, LIGHTS=INK_END+.2, FLAM=LIGHTS+.15, CRAB=FLAM+.25, ORI=CRAB+.2, SCENE=ORI+1.4, WIND=5, END=SCENE+WIND;
+  var tot=0, strokes=[].map.call(svg.querySelectorAll('.ink'),function(p){
+    var L=p.getTotalLength(), d=L*(+p.dataset.w||1); tot+=d;
+    p.style.strokeDasharray=L+' '+L; return {p:p,L:L,d:d,last:-1};
+  });
+  /* many lines draw at once: starts are spread across the drawing window and each stroke takes 0.3-0.7s */
+  var acc=0; strokes.forEach(function(o){o.s=INK0+acc/tot*(INK_D-.7); acc+=o.d; o.e=o.s+.3+.4*Math.min(1,o.L/200);});
+  var glass=[].slice.call(svg.querySelectorAll('.glass')), marble=[].slice.call(svg.querySelectorAll('.marble'));
+  var delays=glass.map(function(g,i){return ((i*7)%11)/11*.45;});
+  var sketch=$('ldrSketch'), flam=$('ldrFlamingo'), crab=$('ldrCrab'), crabB=$('ldrCrabBody'),
+      clawL=$('ldrClawL'), flag=$('ldrFlag'), slices=[].slice.call(svg.querySelectorAll('.fslice')), clawR=$('ldrClawR'), ori=$('ldrOriole'), oriB=$('ldrOrioleBody'), wing=$('ldrWing'), note=$('ldrNote');
+  var cl=function(v){return v<0?0:v>1?1:v;}, ease=function(v){return v*v*(3-2*v);}, out=function(v){return 1-(1-v)*(1-v);};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wanted=!reduce, visible=false, running=false, done=false, t0=null, tP=0, raf;
+  var playBtn=$('ldrPlay'), pauseBtn=$('ldrPause');
+  function render(t){
+    for(var i=0;i<strokes.length;i++){var o=strokes[i];
+      var q=t<=o.s?0:t>=o.e?1:out((t-o.s)/(o.e-o.s));
+      if(q!==o.last){o.p.style.strokeDashoffset=o.L*(1-q);o.last=q;}}
+    sketch.setAttribute('opacity',(1-ease(cl((t-INK0-INK_D*.55)/(INK_D*.45)))).toFixed(3));
+    glass.forEach(function(g,i){g.style.fillOpacity=(.85*ease(cl((t-LIGHTS-delays[i])/.15))).toFixed(3);});
+    marble.forEach(function(m){m.style.fillOpacity=(.9*ease(cl((t-LIGHTS)/.25))).toFixed(3);});
+    /* the flag keeps flowing for WIND seconds after the scene, then settles over the last second */
+    var fu=out(cl((t-FLAG)/.35)), amp=fu*3.4*(1-ease(cl((t-(END-1))/1)));
+    flag.setAttribute('transform','translate(588,146) scale('+fu.toFixed(3)+',1)');
+    slices.forEach(function(s,i){var k=i/slices.length;s.setAttribute('transform','translate(0,'+(amp*k*(Math.sin(t*5.5-i*.55)+.35*Math.sin(t*9.3-i*.95))).toFixed(2)+')');});
+    var f=cl((t-FLAM)/.3), fw=t>FLAM+.3?Math.sin((t-FLAM-.3)*18)*6*Math.max(0,1-(t-FLAM-.3)/.6):0;
+    flam.setAttribute('transform','translate(0,'+(60*(1-out(f))).toFixed(1)+') rotate('+fw.toFixed(1)+' 178 312)');
+    var c=cl((t-CRAB)/.55), walking=c>0&&c<1;
+    crab.setAttribute('transform','translate('+(260*(1-out(c))).toFixed(1)+',0)');
+    crabB.setAttribute('transform','translate(0,'+(walking?Math.abs(Math.sin(t*56))*-1.6:0).toFixed(2)+')');
+    var snap=c>=1?Math.sin((t-CRAB-.55)*28)*14*Math.max(0,1-(t-CRAB-.55)/.7):0;
+    clawL.setAttribute('transform','rotate('+(-snap).toFixed(1)+' 456 320)'); clawR.setAttribute('transform','rotate('+snap.toFixed(1)+' 480 320)');
+    var b=cl((t-ORI)/.7), u=out(b), ox=340*(1-u), oy=-80*(1-u)+(-50*Math.sin(Math.PI*u))*(1-u);
+    var landed=t-ORI-.7, hop=landed>.25&&landed<.4?-4*Math.sin((landed-.25)/.15*Math.PI):0;
+    ori.setAttribute('transform','translate('+ox.toFixed(1)+','+(oy+hop).toFixed(1)+')');
+    oriB.setAttribute('transform',landed>0?'rotate('+(Math.sin(landed*20)*5*Math.max(0,1-landed*2)).toFixed(1)+' 300 40)':'');
+    wing.setAttribute('transform',b>0&&b<1?'rotate('+(Math.sin(t*34)*40).toFixed(1)+' 298 29)':'');
+    note.setAttribute('opacity',landed>.35?cl(1-(landed-.8)/.3).toFixed(2):0);
+    note.setAttribute('transform','translate(0,'+(landed>.35?-(landed-.35)*16:0).toFixed(1)+')');
+  }
+  function frame(now){
+    if(t0===null)t0=now-tP*1000;
+    var t=Math.min((now-t0)/1000,END); tP=t; render(t);
+    if(t>=END){done=true;wanted=false;running=false;ui();return;}
+    if(running)raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    var go=wanted&&visible&&!done;
+    if(go&&!running){running=true;t0=null;raf=requestAnimationFrame(frame);}
+    if(!go&&running){running=false;cancelAnimationFrame(raf);}
+    ui();
+  }
+  function ui(){
+    var playing=wanted&&!done;
+    playBtn.disabled=playing; pauseBtn.disabled=!playing;
+    playBtn.querySelector('.i-play').toggleAttribute('hidden',done); playBtn.querySelector('.i-replay').toggleAttribute('hidden',!done); playBtn.title=done?'Replay':'Play';
+    playBtn.setAttribute('aria-label',(done?'Replay':'Play')+' animation');
+  }
+  playBtn.addEventListener('click',function(){if(done){done=false;tP=0;} wanted=true; sync(); pauseBtn.focus();});
+  pauseBtn.addEventListener('click',function(){wanted=false; sync(); playBtn.focus();});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync();}).observe(root);
+  else visible=true;
+  if(reduce){tP=END;done=true;render(END);} else render(0);
+  sync();
+  window.__seek=function(t){wanted=false;sync();tP=t;render(t);};
+})();
+</script>
+</body>
+</html>

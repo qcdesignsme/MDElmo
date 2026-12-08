@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qian Chen for Maryland Labor ELMo · UX Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout and spacing from the Figma file "Qian Chen for Think of Us".
+     Colors from the Maryland Web Design System theme (designsystem.maryland.gov, Foundation / Colors).
+     Every text pair checked at WCAG AA or better. */
+  --md-primary:#005EA2; --md-primary-vivid:#0050D8; --md-primary-dark:#1A4480; --md-primary-darker:#162E51;
+  --md-primary-lighter:#D9E8F6; --md-primary-lightest:#EFF6FB; --md-secondary:#E41D3D;
+  --md-gold-light:#FFBE2E; --md-gold-darker:#5C410A; --md-warning-lighter:#FAF3D1;
+  --bg-page:#FFFFFF; --bg-hero:var(--md-primary-darker); --bg-subtle:#F0F0F0; --bg-accent-soft:var(--md-primary-lightest); --bg-partial-soft:var(--md-warning-lighter);
+  --text:#1B1B1B; --muted:#565C65; --inverse:#FFFFFF; --inverse-muted:var(--md-primary-lighter); --partial:var(--md-gold-darker);
+  --border:#DFE1E2; --border-strong:var(--md-primary-dark); --border-partial:var(--md-gold-light); --focus:var(--md-primary-vivid);
+  --font:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg-page);color:var(--text);font:400 16px/1.6 var(--font)}
+img{max-width:100%;display:block}
+a{color:var(--text);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1168px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.label{font-size:14px;font-weight:500;line-height:1.4;color:var(--muted)}
+.lede{font-size:18px;color:var(--muted);max-width:64ch}
+section{padding:48px 0}
+.chapter{background:var(--bg-subtle);border-left:6px solid var(--md-secondary);text-align:center;padding:20px 40px;font-size:22px;font-weight:700;line-height:1.3;margin:0 0 32px;display:inline-block}
+.sec-head{display:grid;gap:24px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1.2 var(--font);padding:12px 20px;border-radius:4px;text-decoration:none;border:1.5px solid var(--text);color:var(--text);background:transparent;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--md-primary);border-color:var(--md-primary);color:#fff}
+.herowrap .btn.solid{background:var(--md-primary-darker);border-color:var(--md-primary-darker)}
+.btn:hover{filter:brightness(1.15)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* hero */
+.herowrap{--focus:var(--md-gold-light);background:var(--bg-hero);color:var(--inverse);border-bottom:6px solid var(--md-gold-light)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0 0}
+.top .who{font-weight:500;font-size:15px}
+.top nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;font-weight:500}
+.top nav a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.top nav a:hover{border-color:#fff}
+.hero{padding:48px 0 64px;display:grid;grid-template-columns:minmax(0,767fr) minmax(280px,309fr);gap:24px 40px;align-items:start}
+.hero h1{grid-column:1/-1;font-size:clamp(38px,5.2vw,60px);line-height:1.1;letter-spacing:-.02em;color:#fff}
+.anim-col{display:grid;gap:10px;justify-items:start}
+.intake{background:#fff;color:var(--text);border-radius:8px;padding:24px 22px;display:grid;gap:14px}
+.intake dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:baseline}
+.intake dt{font-size:14px;font-weight:500;color:var(--muted)}
+.intake dd{margin:0;font-size:15px}
+.intake dd.role{font-size:17px;font-weight:500}
+.intake .pw{font-size:16px}
+.ldr-ctls{display:flex;gap:8px}
+/* 32px round icon buttons: above the 24px WCAG 2.5.8 target minimum; icon #D9E8F6 on #162E51 is ~10.9:1 */
+.ldr-ctl{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--inverse-muted);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.ldr-ctl svg{width:14px;height:14px;fill:currentColor;display:block}
+.ldr-ctl svg[hidden]{display:none}
+.ldr-ctl:hover:not(:disabled){color:#fff;border-color:#fff;background:rgba(255,255,255,.12)}
+.ldr-ctl:focus-visible{outline:3px solid var(--md-gold-light);outline-offset:2px;border-radius:50%}
+.ldr-ctl:disabled{opacity:.35;cursor:default}
+
+/* hero animation: pen-and-ink Baltimore rowhouses drawn in many lines at a time, then a flamingo, a crab and an oriole */
+.ldr{position:relative;width:100%;overflow:hidden}
+.ldr svg{display:block;width:100%;height:auto}
+.ldr .ink,.ldr .sk{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.ldr .ink.h{stroke-width:1;opacity:.72}
+.ldr .sk{stroke-width:1;opacity:.3;stroke-dasharray:3 5}
+.ldr .glass{fill:#FFBE2E;fill-opacity:0}
+.ldr .marble{fill:#fff;fill-opacity:0}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{border:1px solid var(--border);border-radius:10px;padding:24px 22px;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px}
+.proj ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;display:grid;gap:6px;align-content:start}
+.proj .btn{justify-self:start;margin-top:10px}
+
+/* matcher */
+.matcher{display:grid;grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:24px;align-items:start}
+.needs{display:grid;gap:8px;position:sticky;top:16px}
+.need{width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 14px 16px 20px;cursor:pointer;color:var(--text);font:500 15px/1.4 var(--font);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;transition:border-color .15s,background .15s}
+.need:hover{border-color:var(--text)}
+.need[aria-selected="true"]{border-color:var(--md-primary);background:var(--bg-accent-soft);box-shadow:inset 4px 0 0 var(--md-primary)}
+.pill{font-size:13px;font-weight:500;line-height:1.35;padding:4px 11px;border-radius:999px;white-space:nowrap;background:var(--bg-accent-soft);color:var(--md-primary-darker);border:1px solid var(--md-primary-lighter)}
+.pill.partial{background:var(--bg-partial-soft);color:var(--partial);border-color:var(--border-partial)}
+.panel{border:1px solid var(--border);border-radius:12px;padding:28px;display:grid;gap:22px;min-height:560px}
+.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.panel-head .titles{display:grid;gap:10px}
+.panel-head .label{font-size:13px}
+.panel-head h3{font-size:26px;line-height:1.15;max-width:30ch}
+.quoteline{font-size:15px;line-height:1.55;color:var(--muted);border-left:3px solid var(--border);padding-left:15px}
+.why{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.why li{display:grid;grid-template-columns:148px 1fr;gap:12px;align-items:start;font-size:16px}
+.src{font-size:14px;font-weight:500;padding:4px 8px;border-radius:4px;background:var(--bg-subtle);border:1px solid var(--border);color:var(--muted);white-space:nowrap;text-align:center}
+figure{margin:0;display:grid;gap:8px}
+figure .frame{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+figcaption,.caption{font-size:13px;line-height:1.4;color:var(--muted)}
+.zoom{all:unset;cursor:zoom-in;display:block}
+.zoom:focus-visible{outline:3px solid var(--text);outline-offset:2px;border-radius:8px}
+.frame.crop img{width:100%;height:var(--h,290px);object-fit:cover;object-position:var(--pos,50% 0)}
+@media (max-width:520px){.frame.crop img{height:auto;max-height:var(--h,290px)}}
+.panel-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+.embed{display:grid;gap:8px}
+.embed iframe{display:block;width:100%;height:640px;border:1px solid var(--border);border-radius:8px;background:var(--md-primary-lightest)}
+.embed .poster{display:none}
+.embed .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.embed .cap a{font-weight:500;color:var(--text)}
+@media (max-width:760px){.embed iframe{display:none}.embed .poster{display:block}}
+/* the journey map stays interactive on small screens too */
+@media (max-width:760px){.embed.live iframe{display:block;height:560px}.embed.live .poster{display:none}}
+.embed .cap-links{display:flex;gap:16px;flex-wrap:wrap}
+/* 0781 flow */
+.flow{background:var(--bg-subtle);border-radius:8px;padding:16px;display:grid;gap:12px}
+.flow .note{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px 6px;text-align:center;font-size:13px;font-weight:500;line-height:1.3;display:grid;place-items:center}
+.findings{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.finding{border-radius:6px;padding:10px 12px;border:1px solid;display:grid;gap:2px;font-size:13px;line-height:1.35}
+.finding b{font-size:15px}
+.finding.ok{background:var(--bg-accent-soft);border-color:var(--border-strong)}
+.finding.fix{background:var(--bg-partial-soft);border-color:var(--partial)}
+
+/* concept */
+.concept{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.concept-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap}
+.concept-body{padding:14px;display:grid;gap:10px;background:var(--bg-subtle)}
+.item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.item-top b{font-weight:600}
+.conf{font-size:13px;font-weight:500}
+.conf.lo{color:var(--partial)}
+.item p{font-size:14px;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{font:600 13px var(--font);padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+.acts button:hover{border-color:var(--text)}
+.acts button[aria-pressed="true"]{background:var(--md-primary);border-color:var(--md-primary);color:#fff}
+.item p b{color:var(--text)}
+.item[hidden]{display:none}
+.item[data-state="accepted"]{border-color:var(--text)}
+.item[data-state="dismissed"]{opacity:.55}
+.item .status{font-size:13px;font-weight:600}
+
+/* role map */
+.rolemap{border:1px solid var(--border);border-radius:12px;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.rolemap h3{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.rolemap ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rolemap li{border:1px solid var(--border);border-radius:8px;padding:16px;display:grid;gap:6px;font-size:14px;line-height:1.4}
+.rolemap li span{color:var(--muted)}
+.rolemap .cm li{background:var(--bg-accent-soft);border-color:var(--border-strong)}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:minmax(0,680fr) minmax(0,420fr);gap:20px}
+blockquote{margin:0;background:var(--bg-subtle);border-radius:10px;padding:24px;display:grid;gap:16px;align-content:space-between}
+blockquote p{font-size:21px;line-height:1.35;font-weight:500}
+blockquote.big p{font-size:26px}
+blockquote footer{font-size:14px;color:var(--muted)}
+.stack{display:grid;gap:20px}
+
+/* letter */
+.letter{display:grid;grid-template-columns:minmax(0,772fr) minmax(260px,300fr);gap:48px}
+.letter .body{display:grid;gap:16px;font-size:18px;align-content:start}
+.sig{font-size:28px;font-weight:700;line-height:1.2}
+.contact{border:1px solid var(--border);border-radius:10px;padding:22px;display:grid;gap:12px;align-content:start;align-self:start;font-size:15px}
+.contact .loc{color:var(--muted)}
+footer.page{padding:24px 0 40px;border-top:1px solid var(--border);font-size:13px;line-height:1.4;color:var(--muted)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,14,12,.82)}
+dialog img{max-height:88vh;width:auto;border-radius:6px;background:#fff}
+dialog .close{position:absolute;top:8px;right:8px}
+
+@media (prefers-reduced-motion:no-preference){
+  .panel > *{animation:rise .32s ease both}
+  @keyframes rise{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .hero h1{order:-1}
+  .matcher{grid-template-columns:1fr}
+  .needs{position:static;display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .need{min-width:240px;scroll-snap-align:start}
+  .projects,.rolemap,.quotes,.letter{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .chapter{display:block}
+  .panel{padding:20px;min-height:0}
+  .panel-head{flex-direction:column-reverse;gap:12px}
+  .panel-head h3{font-size:22px}
+  .why li{grid-template-columns:1fr;gap:6px}
+  .src{justify-self:start}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  blockquote.big p{font-size:21px}
+  .top nav{gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="herowrap"><div class="wrap">
+<header class="top">
+  <span class="who">Qian Chen</span>
+  <nav aria-label="Page sections">
+    <a href="#work">My work</a>
+    <a href="#match">The match</a>
+    <a href="#letter">Cover letter</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="anim-col">
+    <div class="ldr" id="ldr" role="img" aria-label="Animation: a faint pencil sketch of three Baltimore rowhouses is quickly inked in, down to the brick, the arched windows and the white marble stoops. Then the windows light up, a pink lawn flamingo pops up from the shrubs, a crab scuttles onto the sidewalk, and an oriole lands on the cornice and sings, while a Maryland flag unfurls on a pole on the right and keeps flowing in the wind for a few seconds.">
+      <div aria-hidden="true"><svg viewBox="0 0 660 340" focusable="false">
+  <defs><clipPath id="mdBend"><path d="M0 0L7.26 0L33.0 17.16L33.0 22.0L25.740000000000002 22.0L0 4.84Z"/></clipPath><clipPath id="mdCross"><path d="M14.9 0h3.2v9.4h16.5v3.2h-16.5v9.4h-3.2v-9.4h-14.9v-3.2h14.9z"/></clipPath><g id="mdCalvert"><rect x="0.00" y="0" width="5.55" height="22.0" fill="#EAAA00"/><rect x="5.50" y="0" width="5.55" height="22.0" fill="#1B1B1B"/><rect x="11.00" y="0" width="5.55" height="22.0" fill="#EAAA00"/><rect x="16.50" y="0" width="5.55" height="22.0" fill="#1B1B1B"/><rect x="22.00" y="0" width="5.55" height="22.0" fill="#EAAA00"/><rect x="27.50" y="0" width="5.55" height="22.0" fill="#1B1B1B"/><g clip-path="url(#mdBend)"><rect x="0.00" y="0" width="5.55" height="22.0" fill="#1B1B1B"/><rect x="5.50" y="0" width="5.55" height="22.0" fill="#EAAA00"/><rect x="11.00" y="0" width="5.55" height="22.0" fill="#1B1B1B"/><rect x="16.50" y="0" width="5.55" height="22.0" fill="#EAAA00"/><rect x="22.00" y="0" width="5.55" height="22.0" fill="#1B1B1B"/><rect x="27.50" y="0" width="5.55" height="22.0" fill="#EAAA00"/></g></g><clipPath id="mdBot"><circle cx="14.7" cy="1.2" r="1.5"/><circle cx="18.3" cy="1.2" r="1.5"/><circle cx="14.7" cy="20.8" r="1.5"/><circle cx="18.3" cy="20.8" r="1.5"/><circle cx="1.2" cy="9.2" r="1.5"/><circle cx="1.2" cy="12.8" r="1.5"/><circle cx="31.8" cy="9.2" r="1.5"/><circle cx="31.8" cy="12.8" r="1.5"/></clipPath><g id="mdCrossland"><rect width="16.5" height="11.0" fill="#FFFFFF"/><rect x="16.5" width="16.5" height="11.0" fill="#C8102E"/><rect y="11.0" width="16.5" height="11.0" fill="#C8102E"/><rect x="16.5" y="11.0" width="16.5" height="11.0" fill="#FFFFFF"/><g clip-path="url(#mdCross)"><rect width="16.5" height="11.0" fill="#C8102E"/><rect x="16.5" width="16.5" height="11.0" fill="#FFFFFF"/><rect y="11.0" width="16.5" height="11.0" fill="#FFFFFF"/><rect x="16.5" y="11.0" width="16.5" height="11.0" fill="#C8102E"/></g><g clip-path="url(#mdBot)"><rect width="16.5" height="11.0" fill="#C8102E"/><rect x="16.5" width="16.5" height="11.0" fill="#FFFFFF"/><rect y="11.0" width="16.5" height="11.0" fill="#FFFFFF"/><rect x="16.5" y="11.0" width="16.5" height="11.0" fill="#C8102E"/></g></g><g id="mdFlag"><use href="#mdCalvert"/><use href="#mdCrossland" x="33.0"/><use href="#mdCrossland" y="22.0"/><use href="#mdCalvert" x="33.0" y="22.0"/><rect width="66" height="44" fill="none" stroke="#fff" stroke-width=".8"/></g><clipPath id="mdS0"><rect x="-0.30" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS1"><rect x="4.10" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS2"><rect x="8.50" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS3"><rect x="12.90" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS4"><rect x="17.30" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS5"><rect x="21.70" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS6"><rect x="26.10" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS7"><rect x="30.50" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS8"><rect x="34.90" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS9"><rect x="39.30" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS10"><rect x="43.70" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS11"><rect x="48.10" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS12"><rect x="52.50" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS13"><rect x="56.90" y="-2" width="5.00" height="48"/></clipPath><clipPath id="mdS14"><rect x="61.30" y="-2" width="5.00" height="48"/></clipPath></defs><g id="ldrFlag" transform="translate(588,146) scale(0,1)"><g class="fslice" data-i="0" data-n="15"><use href="#mdFlag" clip-path="url(#mdS0)"/></g><g class="fslice" data-i="1" data-n="15"><use href="#mdFlag" clip-path="url(#mdS1)"/></g><g class="fslice" data-i="2" data-n="15"><use href="#mdFlag" clip-path="url(#mdS2)"/></g><g class="fslice" data-i="3" data-n="15"><use href="#mdFlag" clip-path="url(#mdS3)"/></g><g class="fslice" data-i="4" data-n="15"><use href="#mdFlag" clip-path="url(#mdS4)"/></g><g class="fslice" data-i="5" data-n="15"><use href="#mdFlag" clip-path="url(#mdS5)"/></g><g class="fslice" data-i="6" data-n="15"><use href="#mdFlag" clip-path="url(#mdS6)"/></g><g class="fslice" data-i="7" data-n="15"><use href="#mdFlag" clip-path="url(#mdS7)"/></g><g class="fslice" data-i="8" data-n="15"><use href="#mdFlag" clip-path="url(#mdS8)"/></g><g class="fslice" data-i="9" data-n="15"><use href="#mdFlag" clip-path="url(#mdS9)"/></g><g class="fslice" data-i="10" data-n="15"><use href="#mdFlag" clip-path="url(#mdS10)"/></g><g class="fslice" data-i="11" data-n="15"><use href="#mdFlag" clip-path="url(#mdS11)"/></g><g class="fslice" data-i="12" data-n="15"><use href="#mdFlag" clip-path="url(#mdS12)"/></g><g class="fslice" data-i="13" data-n="15"><use href="#mdFlag" clip-path="url(#mdS13)"/></g><g class="fslice" data-i="14" data-n="15"><use href="#mdFlag" clip-path="url(#mdS14)"/></g></g>
+  <g class="sketch" id="ldrSketch"><path class="sk" d="M36 312V98L196 86"/><path class="sk" d="M69 118H91V166H69Z"/><path class="sk" d="M143 118H165V166H143Z"/><path class="sk" d="M69 188H91V236H69Z"/><path class="sk" d="M143 188H165V236H143Z"/><path class="sk" d="M143 248H165V296H143Z"/><path class="sk" d="M68 236H92V296H68Z"/><path class="sk" d="M196 312V44H376V312"/><path class="sk" d="M235 86H257V134H235Z"/><path class="sk" d="M315 86H337V134H315Z"/><path class="sk" d="M235 164H257V212H235Z"/><path class="sk" d="M315 164H337V212H315Z"/><path class="sk" d="M235 244H257V292H235Z"/><path class="sk" d="M316 232H344V296H316Z"/><path class="sk" d="M376 58H556V312"/><path class="sk" d="M415 98H437V146H415Z"/><path class="sk" d="M495 98H517V146H495Z"/><path class="sk" d="M415 172H437V220H415Z"/><path class="sk" d="M495 172H517V220H495Z"/><path class="sk" d="M415 246H437V294H415Z"/><path class="sk" d="M497 234H523V296H497Z"/><path class="sk" d="M588 312V140"/><path class="sk" d="M588 146H654V190H588Z"/><path class="sk" d="M6 312H654"/><path class="sk" d="M14 118H646"/><path class="sk" d="M14 188H646"/><path class="sk" d="M14 248H646"/><path class="sk" d="M14 86H646"/><path class="sk" d="M14 164H646"/></g>
+  <g id="ldrInk"><path class="ink " data-w="1.2" d="M36 312V98L196 86"/><path class="ink " data-w="1" d="M30 96Q114.2 88.9 198 83M30 96Q30 97.4 30 99"/><path class="ink " data-w="1" d="M128 92V58Q137 50 146 58V90"/><path class="ink " data-w="0.5" d="M131 62Q136.7 62 143 62"/><rect class="glass" data-i="0" x="70.5" y="119.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M69 118H91V166H69Z"/><path class="ink " data-w="0.8" d="M80 118Q79.6 141.9 80 166M69 142Q79.7 141.7 91 142"/><path class="ink " data-w="0.6" d="M68.1 122.6Q64.7 120.7 61.3 118.3M71.3 119.1Q68.5 115.8 66.3 112.8M75.4 116.8Q74.1 113.3 72.7 109.2M80 116Q80 111.9 80 108M84.6 116.8Q86.2 112.7 87.3 109.2M88.7 119.1Q91.5 115.8 93.7 112.8M91.9 122.6Q95.1 120.2 98.7 118.3"/><path class="ink " data-w="0.6" d="M66 168Q79.9 168.2 94 168"/><rect class="glass" data-i="1" x="144.5" y="119.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M143 118H165V166H143Z"/><path class="ink " data-w="0.8" d="M154 118Q153.7 142.1 154 166M143 142Q154.1 141.9 165 142"/><path class="ink " data-w="0.6" d="M142.1 122.6Q138.8 120.2 135.3 118.3M145.3 119.1Q142.5 115.8 140.3 112.8M149.4 116.8Q148.1 113 146.7 109.2M154 116Q153.9 112.1 154 108M158.6 116.8Q159.9 112.9 161.3 109.2M162.7 119.1Q165.4 116.1 167.7 112.8M165.9 122.6Q169.1 120.5 172.7 118.3"/><path class="ink " data-w="0.6" d="M140 168Q154 168.2 168 168"/><rect class="glass" data-i="2" x="70.5" y="189.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M69 188H91V236H69Z"/><path class="ink " data-w="0.8" d="M80 188Q80.2 211.8 80 236M69 212Q80.4 211.7 91 212"/><path class="ink " data-w="0.6" d="M68.1 192.6Q64.7 190.6 61.3 188.3M71.3 189.1Q68.5 185.9 66.3 182.8M75.4 186.8Q73.8 183.1 72.7 179.2M80 186Q80.2 182 80 178M84.6 186.8Q86.2 182.9 87.3 179.2M88.7 189.1Q91.4 186 93.7 182.8M91.9 192.6Q95.3 190.4 98.7 188.3"/><path class="ink " data-w="0.6" d="M66 238Q80.2 238.3 94 238"/><rect class="glass" data-i="3" x="144.5" y="189.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M143 188H165V236H143Z"/><path class="ink " data-w="0.8" d="M154 188Q154 212.1 154 236M143 212Q153.6 212.2 165 212"/><path class="ink " data-w="0.6" d="M142.1 192.6Q138.8 190.8 135.3 188.3M145.3 189.1Q142.9 185.8 140.3 182.8M149.4 186.8Q148 183.1 146.7 179.2M154 186Q153.7 182 154 178M158.6 186.8Q159.8 182.8 161.3 179.2M162.7 189.1Q165 186.1 167.7 182.8M165.9 192.6Q169 190.3 172.7 188.3"/><path class="ink " data-w="0.6" d="M140 238Q153.9 238.2 168 238"/><rect class="glass" data-i="4" x="144.5" y="249.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M143 248H165V296H143Z"/><path class="ink " data-w="0.8" d="M154 248Q153.7 272 154 296M143 272Q154 272.3 165 272"/><path class="ink " data-w="0.6" d="M142.1 252.6Q138.9 250.7 135.3 248.3M145.3 249.1Q142.6 245.9 140.3 242.8M149.4 246.8Q148 243.2 146.7 239.2M154 246Q154.3 241.8 154 238M158.6 246.8Q159.8 242.9 161.3 239.2M162.7 249.1Q165.1 245.9 167.7 242.8M165.9 252.6Q169.3 250.3 172.7 248.3"/><path class="ink " data-w="0.6" d="M140 298Q153.7 298 168 298"/><path class="ink " data-w="1.0" d="M68 296V248A12 12 0 0 1 92 248V296"/><path class="ink " data-w="0.6" d="M65.9 242.9Q62.5 241.7 59.3 240.5M69.1 237.7Q66.8 235.4 64 232.9M74.1 234.2Q72.7 231.1 71.3 227.8M80 233Q80.1 229.2 80 226M85.9 234.2Q87.6 231.2 88.7 227.8M90.9 237.7Q93.7 235.5 96 232.9M94.1 242.9Q97.3 241.6 100.7 240.5"/><path class="marble ink" data-w="0.8" d="M64 296H96V301H64Z"/><path class="marble ink" data-w="0.8" d="M59 301H101V306H59Z"/><path class="marble ink" data-w="0.8" d="M54 306H106V312H54Z"/><path class="ink " data-w="0.6" d="M104 270Q105.2 291.1 107 312"/><path class="ink h" data-w="0.28" d="M169.5 91.8Q181.5 91.2 193.8 91.7M96 98.2Q116.2 98.7 137.5 98.4M171.8 98.3Q182.5 97.9 193.6 98.4"/><path class="ink h" data-w="0.28" d="M40.5 105Q50.3 104.5 61 105M97 105.3Q116.5 105.5 137.2 104.7M171.6 105Q182.6 105.4 193.6 104.6"/><path class="ink h" data-w="0.28" d="M40.6 111.3Q50.9 111.7 61.9 111.4M97.6 111.4Q117 111.9 135.7 111.3M172.6 111.8Q181.7 111.7 191.6 111.7"/><path class="ink h" data-w="0.28" d="M39.1 117.6Q51.2 118 63.9 117.8M98.9 118.3Q118.3 118.2 136.7 118.4M170.7 117.8Q182.1 118.2 193.3 117.8"/><path class="ink h" data-w="0.28" d="M40.5 124.6Q51 124.9 62.6 124.7M98.7 124.7Q116.8 124.9 135.7 124.5M171 124.9Q181.2 125.2 191.6 124.4"/><path class="ink h" data-w="0.28" d="M40.2 130.7Q52.3 131.1 63.5 130.7M96.4 131.4Q115.8 131.3 135.5 131.1M170.4 131.4Q182.2 131.8 194 131.1"/><path class="ink h" data-w="0.28" d="M39.3 137.8Q50 137.3 61.4 137.3M96.7 137.3Q116 137.9 136.2 137.4M171.1 137.6Q181.7 138.2 192.6 137.8"/><path class="ink h" data-w="0.28" d="M39.5 144Q50.9 143.4 62.4 143.6M96 143.7Q116.1 143.9 135.6 144M171 144Q181.2 144.2 192.4 144.2"/><path class="ink h" data-w="0.28" d="M38.7 150.7Q51 150.9 63.2 150.5M98.7 150.6Q117.7 150.8 136.7 150.5M171.4 150.5Q182.1 151.1 192.4 150.9"/><path class="ink h" data-w="0.28" d="M40.8 157Q52.4 156.8 63.2 157.4M96.4 156.7Q116 156.9 136.7 156.8M172.4 156.7Q182 156.5 191.3 157.2"/><path class="ink h" data-w="0.28" d="M40.6 163.3Q50.8 163.6 61.1 163.9M99 163.2Q117.3 163.1 135.5 163.4M170.6 163.7Q181.9 163.3 193 163.1"/><path class="ink h" data-w="0.28" d="M38.1 170.1Q50 170.6 63 170M98.4 169.7Q116.2 170.1 135.1 169.8M170.8 169.9Q182.6 169.8 193.6 170.3"/><path class="ink h" data-w="0.28" d="M38.4 176.6Q49.4 176.1 61.2 176.7M98.1 176.2Q117.6 176.9 136.7 176.9M170.3 176.2Q180.8 176.3 191.4 176.8"/><path class="ink h" data-w="0.28" d="M39.7 182.8Q50.5 182.4 61.2 182.7M96.3 182.6Q116.7 182.5 137.5 182.8M172.3 183Q182.5 182.3 193.1 182.7"/><path class="ink h" data-w="0.28" d="M38.8 189.7Q51 189.6 64 189.5M98.8 189.8Q118.2 190 137.7 189.4M171.2 189.7Q181.6 190.2 192.5 189.9"/><path class="ink h" data-w="0.28" d="M40.1 195.9Q50.6 195.5 62.1 195.9M96.2 195.8Q115.5 196.2 135.8 195.7M172.6 195.8Q182.1 195.8 192 195.8"/><path class="ink h" data-w="0.28" d="M38.5 202.3Q51.1 202.6 62.7 202.9M96.7 202.3Q115.3 202.2 135.1 202.4M171.4 202.3Q181.4 202.1 192.5 202.5"/><path class="ink h" data-w="0.28" d="M38.3 208.6Q50.3 208.3 62.8 208.6M97.8 209.2Q117.3 209.6 136.4 209.1M171.2 209.4Q182.4 209.2 193 208.7"/><path class="ink h" data-w="0.28" d="M38.1 215.8Q43.6 216.1 48.5 215.6M109.4 215.5Q123.3 216 136.4 215.8M171.8 215.6Q181.2 215.1 191.3 215.7"/><path class="ink h" data-w="0.28" d="M38.4 221.7Q44.2 222.1 49.9 222.3M110.9 222Q123.8 222.1 136 221.6M171.5 222.1Q182.2 221.6 192.4 221.7"/><path class="ink h" data-w="0.28" d="M38.2 228.7Q44.5 229 50.2 228.3M110.5 228.5Q124 228.7 136.9 228.6M171.9 228.2Q183.1 228 193.8 228.3"/><path class="ink h" data-w="0.28" d="M39.7 234.6Q45.5 235 51 234.8M111 235Q124 234.5 137.1 235M172.7 235.4Q182.5 235.3 193.4 235.3"/><path class="ink h" data-w="0.28" d="M40.5 241.5Q43.9 241.9 48.1 241.3M109.6 241.2Q123.5 240.9 136.3 241.5M172.5 241.8Q182.1 242.2 192.5 241.7"/><path class="ink h" data-w="0.28" d="M39.5 247.6Q45.1 247.6 50.9 248M109.4 247.9Q122.6 248.4 137 248.3M172.5 248.3Q183.6 248 193.6 248.2"/><path class="ink h" data-w="0.28" d="M39.1 254.9Q44.3 254.6 49.8 254.6M109.8 254.2Q123.6 255 137.9 254.8M170.7 254.5Q181.8 254.9 193.2 254.3"/><path class="ink h" data-w="0.28" d="M40.7 261.1Q45.1 261.3 48.6 261.3M111.2 261.2Q124.8 261.2 137.9 261M170.9 261.3Q182.3 260.8 193.9 260.7"/><path class="ink h" data-w="0.28" d="M38.9 267.9Q44 267.4 48.8 267.3M110.7 267.2Q123.4 267.7 136.8 267.2M171.5 267.8Q182.4 267.4 193.3 267.9"/><path class="ink h" data-w="0.28" d="M38.6 273.9Q44.3 273.5 50.7 273.7M110.7 274.2Q122.9 274.1 135.3 273.9M171.1 273.6Q182.6 273.3 193 273.8"/><path class="ink h" data-w="0.28" d="M39.5 280.8Q44 280.2 49.1 280.3M110.2 280.9Q123.9 280.2 136.7 280.8M170.1 280.8Q181.1 280 191.9 280.5"/><path class="ink h" data-w="0.28" d="M39.2 287.3Q44.3 287 48.2 287.3M109.3 287Q124 287.3 137.5 287.1M171.9 287Q181.3 287.3 191.7 287"/><path class="ink h" data-w="0.28" d="M38.7 293.6Q43 293.2 48.2 293.3M110.9 293.2Q123.4 293.3 135.9 293.2M171.2 293.6Q182 293.3 193.3 293.1"/><path class="ink h" data-w="0.28" d="M40.9 300.3Q44.7 299.8 49.1 300M111.9 299.8Q123.9 299.9 135.9 299.6M171.3 300.1Q181.9 299.7 193.2 300.3"/><path class="ink h" data-w="0.28" d="M39 306.6Q44.7 306.7 49.7 306.3M110.5 306.9Q152.3 306.3 193.4 306.3"/><path class="ink " data-w="1.2" d="M196 312V44H376V312"/><path class="ink " data-w="1" d="M190 40Q285.6 40.4 382 40M190 36Q285.7 36.6 382 36"/><path class="ink " data-w="1" d="M196 64Q286 63.6 376 64"/><path class="ink " data-w="0.8" d="M190 36H202V62H190ZM370 36H382V62H370Z"/><path class="ink " data-w="0.25" d="M206 55Q205.9 57.5 206 60M212 55Q212.1 57.7 212 60M218 55Q217.9 57.5 218 60M224 55Q223.9 57.7 224 60M230 55Q229.9 57.3 230 60M236 55Q235.8 57.5 236 60M242 55Q242.2 57.7 242 60M248 55Q248.1 57.7 248 60M254 55Q254.2 57.4 254 60M260 55Q259.9 57.7 260 60M266 55Q266.1 57.3 266 60M272 55Q272.1 57.5 272 60M278 55Q277.9 57.4 278 60M284 55Q283.9 57.3 284 60M290 55Q289.9 57.4 290 60M296 55Q296.2 57.3 296 60M302 55Q302.2 57.4 302 60M308 55Q307.9 57.6 308 60M314 55Q314.1 57.5 314 60M320 55Q319.8 57.5 320 60M326 55Q325.9 57.7 326 60M332 55Q331.9 57.4 332 60M338 55Q338.2 57.3 338 60M344 55Q344 57.6 344 60M350 55Q350.1 57.3 350 60M356 55Q355.8 57.3 356 60M362 55Q362.2 57.4 362 60"/><rect class="glass" data-i="5" x="236.5" y="87.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M235 86H257V134H235Z"/><path class="ink " data-w="0.8" d="M246 86Q246.2 110.3 246 134M235 110Q245.9 109.8 257 110"/><path class="ink " data-w="0.6" d="M234.1 90.6Q231 88.5 227.3 86.3M237.3 87.1Q234.6 84.1 232.3 80.8M241.4 84.8Q239.9 80.9 238.7 77.2M246 84Q245.7 80.2 246 76M250.6 84.8Q252.2 81.1 253.3 77.2M254.7 87.1Q257.5 83.7 259.7 80.8M257.9 90.6Q261.1 88.4 264.7 86.3"/><path class="ink " data-w="0.6" d="M232 136Q246.3 136.3 260 136"/><rect class="glass" data-i="6" x="316.5" y="87.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M315 86H337V134H315Z"/><path class="ink " data-w="0.8" d="M326 86Q325.9 109.8 326 134M315 110Q325.9 110 337 110"/><path class="ink " data-w="0.6" d="M314.1 90.6Q311 88.3 307.3 86.3M317.3 87.1Q314.9 84.1 312.3 80.8M321.4 84.8Q320.2 81.2 318.7 77.2M326 84Q326.1 79.9 326 76M330.6 84.8Q331.9 80.9 333.3 77.2M334.7 87.1Q337.4 83.7 339.7 80.8M337.9 90.6Q341.1 88.6 344.7 86.3"/><path class="ink " data-w="0.6" d="M312 136Q325.8 135.7 340 136"/><rect class="glass" data-i="7" x="236.5" y="165.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M235 164H257V212H235Z"/><path class="ink " data-w="0.8" d="M246 164Q245.6 188 246 212M235 188Q245.9 188.4 257 188"/><path class="ink " data-w="0.6" d="M234.1 168.6Q231 166.8 227.3 164.3M237.3 165.1Q234.6 161.7 232.3 158.8M241.4 162.8Q239.8 159 238.7 155.2M246 162Q246.1 158 246 154M250.6 162.8Q251.8 159 253.3 155.2M254.7 165.1Q257.3 162.1 259.7 158.8M257.9 168.6Q261.4 166.7 264.7 164.3"/><path class="ink " data-w="0.6" d="M232 214Q246.1 213.8 260 214"/><rect class="glass" data-i="8" x="316.5" y="165.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M315 164H337V212H315Z"/><path class="ink " data-w="0.8" d="M326 164Q326.3 187.8 326 212M315 188Q326.1 187.9 337 188"/><path class="ink " data-w="0.6" d="M314.1 168.6Q310.9 166.3 307.3 164.3M317.3 165.1Q314.6 161.8 312.3 158.8M321.4 162.8Q319.8 159.2 318.7 155.2M326 162Q326 157.9 326 154M330.6 162.8Q331.9 159.3 333.3 155.2M334.7 165.1Q337.3 161.8 339.7 158.8M337.9 168.6Q341.4 166.6 344.7 164.3"/><path class="ink " data-w="0.6" d="M312 214Q326.3 213.8 340 214"/><rect class="glass" data-i="9" x="236.5" y="245.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M235 244H257V292H235Z"/><path class="ink " data-w="0.8" d="M246 244Q246 268.3 246 292M235 268Q246.3 268.3 257 268"/><path class="ink " data-w="0.6" d="M234.1 248.6Q230.5 246.3 227.3 244.3M237.3 245.1Q234.5 241.8 232.3 238.8M241.4 242.8Q240.3 239.1 238.7 235.2M246 242Q246.3 237.9 246 234M250.6 242.8Q252.2 239 253.3 235.2M254.7 245.1Q257.1 242.1 259.7 238.8M257.9 248.6Q261.5 246.2 264.7 244.3"/><path class="ink " data-w="0.6" d="M232 294Q246.1 294.1 260 294"/><path class="ink " data-w="1.0" d="M316 232H344V296H316Z"/><path class="ink " data-w="0.6" d="M316 246Q329.8 245.9 344 246"/><path class="ink " data-w="0.6" d="M320 252H340V268H320ZM320 272H340V290H320Z"/><path class="ink " data-w="0.6" d="M316.4 235.5Q312.4 233 308.8 230.8M320 231.5Q317 228.1 314.4 224.5M324.7 228.9Q323.3 224.5 321.7 220.4M330 228Q329.7 223.4 330 219M335.3 228.9Q336.9 224.5 338.3 220.4M340 231.5Q342.7 227.8 345.6 224.5M343.6 235.5Q347.6 233.2 351.2 230.8"/><path class="marble ink" data-w="0.8" d="M312 296H348V301H312Z"/><path class="marble ink" data-w="0.8" d="M307 301H353V306H307Z"/><path class="marble ink" data-w="0.8" d="M302 306H358V312H302Z"/><path class="ink " data-w="0.6" d="M356 270Q357.2 290.7 359 312"/><path class="ink h" data-w="0.28" d="M199.2 72.1Q213.4 72.1 228.3 71.7M263.2 71.8Q286 72.2 309.2 72.4M343.1 72.3Q357.7 72 372.8 72.4"/><path class="ink h" data-w="0.28" d="M200.2 78.1Q214.7 78.8 229.4 78.8M263.2 78.5Q284.7 78.4 307.4 78.2M343.9 78.2Q357.4 78.4 371.3 78.6"/><path class="ink h" data-w="0.28" d="M198.4 85Q213.3 85.2 229.2 85.3M264.4 84.8Q286.3 85.3 307.1 84.7M343.4 85.3Q359.1 85.3 373.8 84.9"/><path class="ink h" data-w="0.28" d="M200.5 91.7Q214.9 91.9 229.5 91.3M264.5 91.3Q287 91.2 309.5 91.4M342.4 91.7Q357.3 91.8 373.3 91.8"/><path class="ink h" data-w="0.28" d="M200.3 98.3Q215.2 98 229.9 97.7M263.9 97.9Q286.4 98.2 309.1 98.1M343.3 97.6Q358 97.5 372.7 98.1"/><path class="ink h" data-w="0.28" d="M200.3 104.5Q213.9 103.9 227.7 104.2M262.4 104.2Q285.6 103.8 308.7 104.5M343.9 104.7Q358.8 104.2 373.8 104.7"/><path class="ink h" data-w="0.28" d="M199.5 111.4Q214.6 111.6 228.9 110.7M264.2 110.8Q285.9 111.6 307.6 111.4M344.7 111.2Q358.6 111.1 373.5 111.3"/><path class="ink h" data-w="0.28" d="M200.3 117.8Q215.3 117.1 229.5 117.3M263.5 117.3Q285.4 117.1 307.2 117.3M342.1 117.2Q358 118 373.5 117.8"/><path class="ink h" data-w="0.28" d="M198.5 123.7Q213.2 123.7 227.6 124M264.6 124.1Q286 124.8 308.3 124.3M343.9 124.2Q358.9 124.1 372.8 123.8"/><path class="ink h" data-w="0.28" d="M199.1 130.5Q213.7 129.8 227.7 130.2M264.5 130.6Q287 130.9 309.2 130.9M342.9 130.1Q358.6 130.1 374 130.2"/><path class="ink h" data-w="0.28" d="M199.5 136.7Q213.6 136.2 227.3 136.8M262 136.7Q285.1 136.9 308.9 136.9M343.8 137.1Q358.1 137.6 373.4 137"/><path class="ink h" data-w="0.28" d="M198.7 143.2Q214.6 143.7 229.6 143.6M263.2 143.1Q286.3 143.2 309.2 143.6M343.9 143.8Q358 144.3 372.7 143.7"/><path class="ink h" data-w="0.28" d="M198.1 149.9Q212.7 150.2 228.4 149.8M262 150.4Q284.8 150.2 308.3 149.7M343.5 150.3Q357.6 149.8 372.1 149.7"/><path class="ink h" data-w="0.28" d="M198.1 156.7Q212.1 157.1 227.3 156.7M264.2 156.7Q286.1 156.1 308.6 156.5M342.7 156.4Q358.5 156.9 373.9 156.7"/><path class="ink h" data-w="0.28" d="M200.1 163Q215 163 229.2 162.9M262.8 163.4Q285.9 162.5 308.1 162.8M342.8 163.2Q358.3 163.1 373.3 163.4"/><path class="ink h" data-w="0.28" d="M200.6 169.3Q215 169.8 229 169.8M264 169.5Q285.8 170.1 307.1 169.8M343.3 169.6Q357.2 169.6 371.8 169.3"/><path class="ink h" data-w="0.28" d="M198.2 175.7Q212.3 176.2 227.3 175.6M263 175.6Q286.5 175.8 309.6 175.6M344.1 175.7Q357.8 176.2 371.8 176.1"/><path class="ink h" data-w="0.28" d="M200.5 182.2Q214.4 183 227.3 182.8M262.3 182.2Q286.3 182.5 309.4 182.1M343.9 182.6Q357.2 182 371.5 182.3"/><path class="ink h" data-w="0.28" d="M200.3 188.9Q214.3 188.6 229.4 188.9M262.8 188.9Q285.9 188.9 307.9 188.9M344.6 188.6Q358.3 189.1 372.1 188.9"/><path class="ink h" data-w="0.28" d="M199 195.5Q213.9 194.9 227.9 195.3M264.5 195.1Q287.3 195.8 309.5 195.3M342 195.5Q356.9 195.6 372.5 195.7"/><path class="ink h" data-w="0.28" d="M199 201.8Q213 201.7 227.5 202.4M264.1 201.7Q285.8 202.2 308.5 202.1M344.1 202.1Q357.7 201.9 371.6 201.9"/><path class="ink h" data-w="0.28" d="M200.7 208.8Q214.9 208.2 229.7 208.1M264.7 208.4Q280.8 208.6 297.5 208.8M362.6 208.7Q367 208.5 371.7 208.6"/><path class="ink h" data-w="0.28" d="M198.5 215.1Q212.6 215.1 227.5 215.2M264.3 214.7Q281.3 214.5 297.3 215M361.6 215.2Q366.9 214.8 373.1 215.3"/><path class="ink h" data-w="0.28" d="M198.7 221.5Q213.7 221 229 221.2M264.9 221.2Q280.4 221.4 296.8 221.9M364 221.7Q367.4 221.7 371.6 221.4"/><path class="ink h" data-w="0.28" d="M198.3 227.9Q213.7 228.1 229.4 227.6M264.1 228.1Q280.4 228.2 297.5 228M362.2 228.3Q367.1 228.4 371.8 227.9"/><path class="ink h" data-w="0.28" d="M199.3 234.7Q214.6 235 229.3 234.8M264.6 234.6Q280.5 234.7 297 234.5M361.3 234.7Q367.2 234.4 372.7 234.7"/><path class="ink h" data-w="0.28" d="M199.3 241.1Q214.2 241.5 228.6 240.9M262.5 241.2Q279.8 241.6 297 240.9M361.1 240.7Q367.3 241 372.4 241.2"/><path class="ink h" data-w="0.28" d="M198.3 247.5Q213.3 247.8 228.3 247.7M264.5 247.4Q280.6 247.9 297.4 247.9M362.2 247.2Q366.8 247 371.7 247.9"/><path class="ink h" data-w="0.28" d="M198.8 253.6Q213.7 254 228.8 253.9M263.1 253.8Q281.2 254 298.2 254.2M361.7 253.9Q366.2 254.2 371.6 253.8"/><path class="ink h" data-w="0.28" d="M200.4 260.5Q213.9 261.1 228.1 260.5M263.1 260.8Q280 260.5 297.1 260.8M362.6 260.8Q368.6 260.3 373.6 260.4"/><path class="ink h" data-w="0.28" d="M199.1 266.9Q213.6 267.1 229.2 266.7M262.8 266.8Q280.5 267.1 298.3 267M363 267.3Q367.4 267.7 372.9 267.3"/><path class="ink h" data-w="0.28" d="M200.7 273.2Q214.3 272.9 227.6 273.8M262 273.6Q278.6 273 296.1 273.3M361.7 273.4Q367.2 273.6 371.7 273.2"/><path class="ink h" data-w="0.28" d="M198.5 280.1Q213.1 280.6 227.3 280.2M264.4 279.8Q280.5 280.2 296.5 280.2M362.3 280Q366.5 279.5 371.4 279.8"/><path class="ink h" data-w="0.28" d="M199.5 286.5Q214.6 286.3 229.8 286.2M263.6 286.1Q280 286.5 296.4 286.8M363 286.4Q367.8 285.9 371.5 286.4"/><path class="ink h" data-w="0.28" d="M199.9 292.6Q214.2 293.4 228.1 293.1M263 293Q280 292.4 296.1 293M363.2 292.9Q367.5 293 372.1 293.3"/><path class="ink h" data-w="0.28" d="M199.6 299.3Q248 299.4 296.7 299.4M363.5 299.8Q368.3 299.3 373.1 299.4M199.5 306.1Q247.6 306 296.1 306.2"/><path class="ink h" data-w="0.28" d="M361.9 306.1Q366.5 306.4 372.2 306.2"/><path class="ink " data-w="1.2" d="M376 58H556V312"/><path class="ink " data-w="1" d="M370 54Q466.5 54.1 562 54M372 50Q465.4 49.7 560 50"/><path class="ink " data-w="1" d="M376 76Q465.3 75.6 556 76"/><path class="ink " data-w="0.8" d="M552 50H562V74H552Z"/><path class="ink " data-w="0.25" d="M386 67Q386.2 69.5 386 72M392 67Q392.1 69.6 392 72M398 67Q398.2 69.5 398 72M404 67Q404 69.6 404 72M410 67Q410.1 69.5 410 72M416 67Q416.1 69.4 416 72M422 67Q422.1 69.5 422 72M428 67Q428.1 69.3 428 72M434 67Q433.9 69.3 434 72M440 67Q440.1 69.7 440 72M446 67Q446.1 69.4 446 72M452 67Q452.1 69.6 452 72M458 67Q458 69.4 458 72M464 67Q463.9 69.5 464 72M470 67Q469.9 69.5 470 72M476 67Q476.1 69.7 476 72M482 67Q481.8 69.5 482 72M488 67Q487.8 69.3 488 72M494 67Q494.1 69.5 494 72M500 67Q500.2 69.5 500 72M506 67Q505.8 69.5 506 72M512 67Q512 69.7 512 72M518 67Q518.2 69.5 518 72M524 67Q524 69.3 524 72M530 67Q530.1 69.4 530 72M536 67Q535.9 69.3 536 72M542 67Q541.8 69.6 542 72M548 67Q547.8 69.7 548 72"/><rect class="glass" data-i="10" x="416.5" y="99.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M415 98H437V146H415Z"/><path class="ink " data-w="0.8" d="M426 98Q425.7 122.3 426 146M415 122Q425.7 121.6 437 122"/><path class="ink " data-w="0.6" d="M414.1 102.6Q410.9 100.3 407.3 98.3M417.3 99.1Q414.9 95.8 412.3 92.8M421.4 96.8Q419.8 93.2 418.7 89.2M426 96Q426.1 92.2 426 88M430.6 96.8Q432.1 92.8 433.3 89.2M434.7 99.1Q437.3 96.1 439.7 92.8M437.9 102.6Q441.2 100.7 444.7 98.3"/><path class="ink " data-w="0.6" d="M412 148Q425.9 148.3 440 148"/><rect class="glass" data-i="11" x="496.5" y="99.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M495 98H517V146H495Z"/><path class="ink " data-w="0.8" d="M506 98Q506.2 121.6 506 146M495 122Q505.6 122.1 517 122"/><path class="ink " data-w="0.6" d="M494.1 102.6Q490.9 100.2 487.3 98.3M497.3 99.1Q494.6 96.1 492.3 92.8M501.4 96.8Q499.8 93.2 498.7 89.2M506 96Q506 91.7 506 88M510.6 96.8Q511.9 93.1 513.3 89.2M514.7 99.1Q517.2 96.1 519.7 92.8M517.9 102.6Q521.1 100.6 524.7 98.3"/><path class="ink " data-w="0.6" d="M492 148Q505.9 148.1 520 148"/><rect class="glass" data-i="12" x="416.5" y="173.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M415 172H437V220H415Z"/><path class="ink " data-w="0.8" d="M426 172Q426.1 195.9 426 220M415 196Q425.9 196.2 437 196"/><path class="ink " data-w="0.6" d="M414.1 176.6Q411 174.6 407.3 172.3M417.3 173.1Q414.8 169.8 412.3 166.8M421.4 170.8Q419.8 167.3 418.7 163.2M426 170Q426.1 166.2 426 162M430.6 170.8Q431.9 167.1 433.3 163.2M434.7 173.1Q437.5 170.1 439.7 166.8M437.9 176.6Q441.3 174.3 444.7 172.3"/><path class="ink " data-w="0.6" d="M412 222Q426 222.2 440 222"/><rect class="glass" data-i="13" x="496.5" y="173.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M495 172H517V220H495Z"/><path class="ink " data-w="0.8" d="M506 172Q505.9 196.1 506 220M495 196Q506.1 196.3 517 196"/><path class="ink " data-w="0.6" d="M494.1 176.6Q490.9 174.3 487.3 172.3M497.3 173.1Q494.5 169.8 492.3 166.8M501.4 170.8Q500 167.1 498.7 163.2M506 170Q506.2 166.2 506 162M510.6 170.8Q511.7 167.2 513.3 163.2M514.7 173.1Q517.4 170.2 519.7 166.8M517.9 176.6Q521.3 174.3 524.7 172.3"/><path class="ink " data-w="0.6" d="M492 222Q506.2 222.2 520 222"/><rect class="glass" data-i="14" x="416.5" y="247.5" width="19" height="45"/><path class="ink " data-w="1.0" d="M415 246H437V294H415Z"/><path class="ink " data-w="0.8" d="M426 246Q426.1 270.3 426 294M415 270Q425.9 269.7 437 270"/><path class="ink " data-w="0.6" d="M414.1 250.6Q410.8 248.6 407.3 246.3M417.3 247.1Q414.6 244.1 412.3 240.8M421.4 244.8Q420.3 240.9 418.7 237.2M426 244Q426.1 240.1 426 236M430.6 244.8Q431.9 240.8 433.3 237.2M434.7 247.1Q437.1 244.1 439.7 240.8M437.9 250.6Q441.4 248.4 444.7 246.3"/><path class="ink " data-w="0.6" d="M412 296Q425.8 296.2 440 296"/><path class="ink " data-w="1.0" d="M497 234H523V296H497Z"/><path class="ink " data-w="0.6" d="M497 248Q510.2 247.8 523 248"/><path class="ink " data-w="0.6" d="M501 254H519V270H501ZM501 274H519V292H501Z"/><path class="ink " data-w="0.6" d="M496.4 237.5Q492.7 235.4 488.8 232.8M500 233.5Q497.4 230 494.4 226.5M504.7 230.9Q503.2 226.7 501.7 222.4M510 230Q509.8 225.3 510 221M515.3 230.9Q516.6 226.8 518.3 222.4M520 233.5Q522.7 230 525.6 226.5M523.6 237.5Q527.3 235.1 531.2 232.8"/><path class="marble ink" data-w="0.8" d="M493 296H527V301H493Z"/><path class="marble ink" data-w="0.8" d="M488 301H532V306H488Z"/><path class="marble ink" data-w="0.8" d="M483 306H537V312H483Z"/><path class="ink " data-w="0.6" d="M535 270Q536.2 290.6 538 312"/><path class="ink h" data-w="0.28" d="M381 83.7Q395.3 83.5 408.9 84.1M443.8 84Q465.8 84.4 489 83.6M524.6 84.1Q538.9 83.8 552.5 83.8"/><path class="ink h" data-w="0.28" d="M380.8 90.8Q394 90.3 407.7 90.9M442.6 90.2Q466.1 90.6 489.5 90.1M523.4 90.8Q537.4 90.4 551.2 90.2"/><path class="ink h" data-w="0.28" d="M378.4 96.8Q392.9 97.5 407.1 97.1M444 97Q467 97.4 488.8 96.7M522.7 96.8Q538.8 97.3 553.9 96.9"/><path class="ink h" data-w="0.28" d="M380.5 103.7Q395.4 104.3 409.9 103.7M442.2 103.7Q466.1 103.5 489.6 103.9M523.8 103.2Q537.5 102.8 551.7 103.4"/><path class="ink h" data-w="0.28" d="M379.4 109.8Q394.7 109.2 409.5 109.7M444.2 109.6Q466.4 110.5 489.4 110.3M524.6 109.7Q537.5 110.3 551.3 110"/><path class="ink h" data-w="0.28" d="M380.5 116.5Q394.7 116.4 408.1 116.4M443.9 116.3Q467 116.3 489.6 116.1M522.4 116.3Q536.5 116.1 551.4 116.4"/><path class="ink h" data-w="0.28" d="M380.5 122.7Q394.5 123.3 409 123M442.3 122.6Q464.9 122.6 487.1 123.3M523.4 122.8Q538.1 123.4 553.1 122.8"/><path class="ink h" data-w="0.28" d="M381 129.2Q394.6 128.7 407.2 129.3M444.2 129.9Q467 129.3 489.1 129.1M522.4 129.8Q537.8 129.6 554 129.5"/><path class="ink h" data-w="0.28" d="M380.7 136.1Q394.7 136.2 409.3 135.7M444.1 135.7Q466.9 135.7 489.4 135.7M522.8 136.1Q538.5 136.2 553.4 136.2"/><path class="ink h" data-w="0.28" d="M378.6 142.7Q394.5 142 409.8 142.4M444.4 142.8Q466.7 142.2 489 142.8M524.7 142.8Q538.3 143 552.6 142.3"/><path class="ink h" data-w="0.28" d="M379.1 148.9Q393.7 149 409.5 149.1M443.3 148.7Q466.3 149.4 488.5 149.2M523 148.9Q536.9 149.5 551.9 149.2"/><path class="ink h" data-w="0.28" d="M380.9 155.5Q394.7 154.9 408.5 155.5M444.9 155.2Q466.8 155.6 489.3 155.2M522.1 155.7Q537.3 155.6 553.7 155.3"/><path class="ink h" data-w="0.28" d="M379.7 162.2Q394.5 162.2 408.4 161.7M442.1 162Q465.6 161.5 489.6 162M523.2 162.1Q538 162.3 553.6 162.3"/><path class="ink h" data-w="0.28" d="M380.2 168.8Q394.7 168.7 409.5 168.9M444.5 168.4Q466.8 168.4 488.4 168.9M522.7 168.4Q538.2 169.2 553 168.9"/><path class="ink h" data-w="0.28" d="M380.4 174.6Q394.5 175.3 407.5 175M442.7 175.1Q465.8 174.5 488.7 174.9M523.3 174.6Q538.5 175 552.5 174.7"/><path class="ink h" data-w="0.28" d="M380.8 181.7Q394.9 181.2 408.1 181.8M443.9 181.6Q466.6 182 489.2 181.3M523.9 181.5Q539.1 181.2 553.2 181.4"/><path class="ink h" data-w="0.28" d="M378.9 187.7Q394 187.9 408.1 188.1M442.8 188Q465.3 187.4 488.6 187.7M522.9 187.8Q537.3 187.9 552.8 187.8"/><path class="ink h" data-w="0.28" d="M380.5 194.6Q394 194.8 408.2 194.6M443.4 194.6Q465.6 194.2 488.4 194.5M522.7 194.4Q537 194.3 552.5 194.6"/><path class="ink h" data-w="0.28" d="M380.6 201Q394.7 201.6 409.3 201M442.9 200.7Q465.7 200.6 487.7 200.7M522.2 201Q537 200.7 552.8 201.2"/><path class="ink h" data-w="0.28" d="M380.9 207.2Q394.2 207.5 407.8 207.4M443.8 207.8Q465.9 207.9 487.5 207.5M524.3 207.7Q538.9 207.3 552.6 207.7"/><path class="ink h" data-w="0.28" d="M380.6 214.2Q395.3 214.7 410 214.1M443.7 214.2Q461.4 214.1 478.7 214.3M541.4 214.2Q546.9 214.1 552.6 213.8"/><path class="ink h" data-w="0.28" d="M379.2 220.7Q394.1 220.7 409 220.8M442.6 220.2Q460.9 219.9 479.1 220.6M542.8 220.8Q548.4 220.4 553 220.8"/><path class="ink h" data-w="0.28" d="M379.3 226.6Q393.4 226.6 407.3 226.6M444.8 227Q461.2 227.2 477.7 227.4M542.1 226.9Q547.3 227.5 552.8 227.1"/><path class="ink h" data-w="0.28" d="M380 233.2Q394.1 233.4 408.4 233.4M443.7 233.9Q460.5 233.8 477.4 233.5M543 233.5Q547.6 233.4 553 233.8"/><path class="ink h" data-w="0.28" d="M380.9 240Q394.7 240.1 407.5 239.7M444.5 240.3Q460.3 239.9 477 239.9M541.5 239.8Q547.2 239.9 552.5 239.7"/><path class="ink h" data-w="0.28" d="M379.1 246.6Q392.9 246.7 407 246.1M442.9 246.1Q460.8 246.3 477.9 246.3M542 246.5Q547.4 246.7 553.4 246.5"/><path class="ink h" data-w="0.28" d="M379.6 253.1Q392.8 252.6 407 252.9M444.3 252.7Q462 253.1 479.7 252.7M541.8 252.6Q547 252.4 551.6 252.6"/><path class="ink h" data-w="0.28" d="M380.1 259.2Q394.1 259.8 408.9 259.3M443.7 259.5Q460.8 259.9 479 259.4M541.7 259.5Q546.1 259 551.1 259.6"/><path class="ink h" data-w="0.28" d="M380.8 265.9Q394.5 265.8 407.4 266.3M443.8 266Q460.2 266 477.1 266.4M542.2 265.8Q547.7 266.4 553.3 266.3"/><path class="ink h" data-w="0.28" d="M378.7 272.4Q394.7 272.1 409.5 272.2M443.7 272.5Q461.6 271.9 479.7 272.4M540.4 272.4Q545.6 272.1 551.5 272.3"/><path class="ink h" data-w="0.28" d="M378.7 279.1Q393.9 279.2 409.9 278.9M442.3 279.3Q460.7 279.4 479.2 278.7M542.4 278.9Q547.8 279.6 553.5 279.2"/><path class="ink h" data-w="0.28" d="M378.6 285.5Q392.8 284.9 407.1 285.3M444.1 285.8Q461.5 285.4 479.2 285.6M541.8 285.8Q547.6 285.5 553.4 285.2"/><path class="ink h" data-w="0.28" d="M378.8 291.9Q393.3 291.8 407.7 292.1M443.2 291.7Q461.2 292.2 479.7 292.3M540.3 291.9Q546.1 291.4 552.3 292"/><path class="ink h" data-w="0.28" d="M378.9 298.2Q428.9 298.3 479.3 298.7M542.7 298.8Q546.8 298.5 551.7 298.8M378.1 305.1Q427.9 305.2 478 304.9"/><path class="ink h" data-w="0.28" d="M542.1 305.3Q547.8 304.7 553.3 304.9"/><path class="ink " data-w="1.2" d="M6 312Q329.1 313 654 312"/><path class="ink " data-w="1" d="M6 332Q330.6 332.5 654 332"/><path class="ink " data-w="1.4" d="M588 312V140"/><path class="ink " data-w="0.4" d="M585 140a3 3 0 1 1 6 0a3 3 0 1 1 -6 0"/><path class="ink " data-w="0.4" d="M40 315Q36.7 321.7 34 329M110 315Q106.8 321.8 104 329M180 315Q176.9 321.9 174 329M250 315Q246.7 321.9 244 329M320 315Q317.1 321.8 314 329M390 315Q387.2 322 384 329M460 315Q457.1 321.9 454 329M530 315Q527 322.1 524 329M600 315Q596.9 321.7 594 329"/></g>
+  <!-- lawn flamingo (Hampden), rises out of the shrubs -->
+  <clipPath id="abvGround"><rect x="0" y="0" width="660" height="312"/></clipPath>
+  <g clip-path="url(#abvGround)"><g id="ldrFlamingo" transform="translate(0,60)">
+    <path d="M176 312V292M181 312V294" stroke="#F2938C" stroke-width="1.6" fill="none"/>
+    <path d="M166 282c2-9 20-11 26-2-4 9-22 10-26 2z" fill="#F2938C" stroke="#fff" stroke-width="1"/>
+    <path d="M170 282c-6-6-8-14-2-22 3-4 9-3 9 2" fill="none" stroke="#F2938C" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="176" cy="260" r="3.4" fill="#F2938C" stroke="#fff" stroke-width=".8"/>
+    <path d="M179 259l6 3-4 3" fill="#1B1B1B" stroke="#fff" stroke-width=".6" stroke-linejoin="round"/>
+    <circle cx="176.6" cy="259" r=".8" fill="#1B1B1B"/>
+  </g></g>
+  <!-- blue crab, steamed -->
+  <g id="ldrCrab" transform="translate(260,0)"><g id="ldrCrabBody"><g transform="translate(468 323) scale(1.2) translate(-468 -323)">
+    <path d="M454 324l-7 4M455 327l-7 5M457 329l-5 6M482 324l7 4M481 327l7 5M479 329l5 6" stroke="#D54309" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="468" cy="323" rx="14" ry="7.5" fill="#D54309" stroke="#fff" stroke-width="1"/>
+    <path d="M463 317v-4M473 317v-4" stroke="#fff" stroke-width="1.2"/><circle cx="463" cy="312" r="1.6" fill="#1B1B1B" stroke="#fff" stroke-width=".7"/><circle cx="473" cy="312" r="1.6" fill="#1B1B1B" stroke="#fff" stroke-width=".7"/>
+    <g id="ldrClawL"><path d="M456 320l-8-7" stroke="#D54309" stroke-width="2.4" stroke-linecap="round"/><path d="M448 313c-5-1-6-6-2-8l2 4 2-4c3 3 2 7-2 8z" fill="#D54309" stroke="#fff" stroke-width=".7"/></g>
+    <g id="ldrClawR"><path d="M480 320l8-7" stroke="#D54309" stroke-width="2.4" stroke-linecap="round"/><path d="M488 313c5-1 6-6 2-8l-2 4-2-4c-3 3-2 7 2 8z" fill="#D54309" stroke="#fff" stroke-width=".7"/></g>
+  </g></g></g>
+  <!-- Baltimore oriole, lands on the cornice -->
+  <g id="ldrOriole" transform="translate(340,-80)"><g id="ldrOrioleBody"><g transform="translate(300 40) scale(1.6) translate(-300 -40)">
+    <path d="M292 30l-9 5 3-6z" fill="#1B1B1B" stroke="#fff" stroke-width=".7"/>
+    <ellipse cx="300" cy="30" rx="9" ry="6" fill="#FF8A1C" stroke="#fff" stroke-width=".8"/>
+    <circle cx="308" cy="24" r="4.6" fill="#1B1B1B" stroke="#fff" stroke-width=".8"/>
+    <path d="M312 23l5 1.5-5 1.5z" fill="#A9AEB1"/>
+    <circle cx="309.5" cy="23" r=".9" fill="#fff"/>
+    <path d="M298 36v4M302 36v4" stroke="#fff" stroke-width="1"/>
+    <path id="ldrWing" d="M297 28c-6-2-10 1-11 4 5 1 10 0 12-2z" fill="#1B1B1B" stroke="#fff" stroke-width=".8"/>
+  </g></g>
+  <text id="ldrNote" x="330" y="22" fill="#FFBE2E" font-size="13" opacity="0">♪</text></g>
+</svg></div>
+    </div>
+    <div class="ldr-ctls" role="group" aria-label="Animation controls">
+      <button class="ldr-ctl" id="ldrPlay" type="button" aria-label="Play animation" title="Play">
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>
+        <svg class="i-replay" viewBox="0 0 16 16" aria-hidden="true" focusable="false" hidden><path d="M8 2.6V.6L4.4 3.6 8 6.6v-2a3.6 3.6 0 1 1-3.6 3.6H2.6A5.4 5.4 0 1 0 8 2.6z"/></svg>
+      </button>
+      <button class="ldr-ctl" id="ldrPause" type="button" aria-label="Pause animation" title="Pause">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.4 3h2.6v10H4.4zM9 3h2.6v10H9z"/></svg>
+      </button>
+    </div>
+  </div>
+  <aside class="intake" aria-label="Application summary">
+    <span class="label">Application for UX Lead, Electronic Licensing Modernization (ELMo), Maryland Department of Labor</span>
+    <dl>
+      <dt>Who</dt><dd>Qian Chen</dd>
+      <dt>Role</dt><dd class="role">UX Lead</dd>
+      <dt>Based in</dt><dd>Baltimore, MD</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn solid" href="https://qcdesigns.me" target="_blank" rel="noopener">Portfolio<span class="sr"> (opens in a new tab)</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/qcdesigns/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+    </div>
+    <p class="pw">Portfolio password: UX!2023</p>
+  </aside>
+  <h1>Design for systemic change</h1>
+</div>
+</div></div>
+
+<main class="wrap">
+<section id="work">
+  <div class="chapter">My work</div>
+  <div class="sec-head"><h2>🏛️ Three public-interest systems</h2></div>
+  <div class="projects">
+    <article class="proj">
+      <span class="label">VA.gov · Disability benefits</span>
+      <h3>Trauma-informed redesign of the mental health claim form</h3>
+      <ul>
+        <li>Co-ran concept testing of VA Form 21-0781 with 9 Veterans, using trauma-informed protocols</li>
+        <li>Found that "optional" rarely feels optional when benefits are at stake</li>
+        <li>Used Github Co-pilot AI to identify data inconsistencies.</li>
+      </ul>
+      <a class="btn solid" href="https://docs.google.com/presentation/d/1PJMzhC_bHXLRla_EMOYpd7CS-TB2OLsN/edit?usp=sharing&amp;ouid=106767017034375755000&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Research deck<span class="sr"> (opens in a new tab)</span></a>
+    </article>
+    <article class="proj">
+      <span class="label">Mentor Collective · Higher ed</span>
+      <h3>Helping students succeed via 180,000+ mentorships</h3>
+      <ul>
+        <li>Journey maps for mentors and mentees, including what happens when one side goes silent</li>
+        <li>100+ tasks and trainings shipped, rated 4.8/5 by 5,000+ participants</li>
+      </ul>
+      <a class="btn solid" href="https://qcdesigns.me/p/022d282b" target="_blank" rel="noopener">Full case study<span class="sr"> (opens in a new tab)</span></a>
+    </article>
+    <article class="proj">
+      <span class="label">farmers.gov · USDA</span>
+      <h3>Preventing another Dust Bowl via conservation support</h3>
+      <ul>
+        <li>Interviewed field and programs staff to learn why producers arrived unprepared</li>
+        <li>Proposed a step-by-step tool and a simpler navigation: Fund, Manage, Conserve</li>
+      </ul>
+      <a class="btn solid" href="https://qcdesigns.me/p/NRCS-USDA" target="_blank" rel="noopener">Full case study<span class="sr"> (opens in a new tab)</span></a>
+    </article>
+  </div>
+</section>
+
+<section id="match">
+  <div class="chapter">Why I'm a fit</div>
+  <div class="sec-head">
+    <h2>🧭 Your requirements, matched to my evidence</h2>
+    <p class="lede">I set this up the way I'd set up a service blueprint: each requirement from the posting, the evidence behind it, and where it came from.</p>
+  </div>
+  <div class="matcher">
+    <div class="needs" role="tablist" aria-label="ELMo UX Lead requirements" aria-orientation="vertical" id="needs"></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="sec-head"><h2>💬 From people I've worked with</h2></div>
+  <div class="quotes">
+    <blockquote class="big">
+      <p>"I really appreciate your perceptive sense of the broader challenges and gaps in terms of program and project leadership. To design the team and to design the program is to create the conditions for better outcomes!"</p>
+      <footer>Human-centered design teammate, VA.gov Disability Benefits team</footer>
+    </blockquote>
+    <div class="stack">
+      <blockquote>
+        <p>“Qian’s work in Figma was really comprehensive and help us stay aligned and process the potential impact of changes along the way.”</p>
+        <footer>Sprint retro kudos, VA.gov team</footer>
+      </blockquote>
+      <blockquote>
+        <p>"This new flow works seamlessly."</p>
+        <footer>Program manager, Mentor Collective</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="letter">
+    <div class="body">
+      <h2>✉️ A note to the team</h2>
+      <p>Dear Maryland Labor team,</p>
+      <p>I live in Baltimore, and I care about how this city works for the people in it, from volunteering at the Maryland SPCA to supporting local farms that tackle food insecurity.</p>
+      <p>For many Marylanders, a license is the step between their training and their paycheck. When applying or renewing is confusing, people lose time they can't afford, and it creates more work for the Board staff helping them. ELMo is the kind of work I've been doing for years: mapping complicated processes with the people who use them and the staff who run them.</p>
+      <p>I've spent 10+ years in design, from start-ups to government, including projects with USDA, the National Institutes of Health and the VA. At USDA, I interviewed field staff to learn why farmers arrived at conservation visits unprepared, then redesigned the process upstream. At the VA, I ran trauma-informed research with Veterans filing disability claims, where the form's rules decide what people receive.</p>
+      <p>I work end to end, from discovery research and service blueprints to mobile-first, accessible design (508 and WCAG 2.2) and design systems. I also build interactive prototypes with AI tools and front-end code, including this page and the prototype in it.</p>
+      <p>I'd love to bring that to ELMo, so that getting or renewing a license is clear for applicants, licensees, businesses and Board staff alike.</p>
+      <p>Thank you for reading. I'd welcome the chance to talk.</p>
+      <p class="sig">Qian Chen</p>
+    </div>
+    <aside class="contact" aria-label="Contact">
+      <span class="label">Contact</span>
+      <a href="mailto:hello@qcdesigns.me">hello@qcdesigns.me</a>
+      <a href="https://qcdesigns.me" target="_blank" rel="noopener">qcdesigns.me<span class="sr"> (opens in a new tab)</span></a>
+      <span class="loc">Baltimore, MD</span>
+    </aside>
+  </div>
+</section>
+
+<footer class="page">Project details summarize my own work and team research reports. Screens and maps come from my own case studies. Colors follow the Maryland Web Design System palette. The rowhouse drawing is my own illustration.</footer>
+</main>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button class="btn solid close" id="lbClose" type="button">Close</button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<template id="flow0781">
+  <figure>
+    <div class="flow">
+      <p class="note">VA Form 21-0781 Mental Health flow tested in a high-fidelity prototype, 90-minute sessions</p>
+      <ol class="steps" aria-label="Form steps">
+        <li>0781 choice</li><li>Traumatic events</li><li>Behavioral changes</li><li>0781 review</li><li>Medical records</li><li>Supporting docs</li><li>Review &amp; submit</li>
+      </ol>
+      <div class="findings">
+        <div class="finding ok"><b>8 of 9</b>understood their options at the choice page</div>
+        <div class="finding fix"><b>None</b>found how to delete a police report in an event</div>
+        <div class="finding fix"><b>7 of 9</b>saw skipping a section as unsafe</div>
+        <div class="finding fix"><b>6 of 9</b>completed opt-out from the 0781 review</div>
+        <div class="finding fix"><b>4 of 6</b>completed opt-out at final review</div>
+      </div>
+    </div>
+    <figcaption>Findings from round 2 concept testing, March 2025. Blue worked as designed, orange needed redesign.</figcaption>
+  </figure>
+</template>
+
+<template id="plain">
+  <figure>
+    <div class="concept">
+      <div class="concept-bar"><span class="label">Concept sketch · License application update</span>
+        <div class="acts" role="group" aria-label="Choose a version"><button type="button" data-view="before" aria-pressed="false">Before: agency wording</button><button type="button" data-view="after" aria-pressed="true">After: plain language</button></div></div>
+      <div class="concept-body">
+        <div class="item" data-v="before" hidden>
+          <div class="item-top"><b>Notice of Incomplete Application</b><span class="conf lo">Status: Deficient</span></div>
+          <p>Pursuant to applicable statutes and regulations of the Board, the above-referenced application for licensure has been deemed incomplete. Processing shall be suspended pending receipt of all required documentation. Failure to submit the deficient items within the prescribed period may result in the application being deemed abandoned.</p>
+        </div>
+        <div class="item" data-v="after">
+          <div class="item-top"><b>We need one more document to finish your license application</b><span class="conf lo">Waiting on you</span></div>
+          <p><b>What's missing:</b> proof of liability insurance for your home improvement business.</p>
+          <p><b>Where your application stands:</b> Step 2 of 4, Board staff review. Review is paused until we get the document.</p>
+          <p><b>What comes next:</b> upload it from your phone or computer by <b>March 14</b>. We'll restart review within 2 business days. If you need more time or help, contact the Board office.</p>
+        </div>
+      </div>
+    </div>
+    <figcaption>Each update tells applicants what's required, where their application stands, and what comes next, in words that work on a phone. Example data only, not a real Maryland notice.</figcaption>
+  </figure>
+</template>
+
+<script type="application/json" id="needsData">[{"name": "User research and discovery", "listPill": "Strong", "panelPill": "Strong match", "title": "I research with the people who apply and the staff who review", "quote": "Plan and facilitate interviews, workshops, field observations, surveys, and usability research with applicants, licensees, businesses, Board staff, and other users; synthesize evidence into actionable findings.", "why": [["VA.gov", "Co-ran concept testing of the VA mental health claim form with 9 Veterans, with safeguards: screening calls that named sensitive topics, optional recordings and breaks, few observers."], ["farmers.gov", "Interviewed USDA field and program staff, the people who prepare applicants, to see the process from the reviewer's side."], ["Mentor Collective", "Synthesized 14 studies with about 100 participants into journey maps, and ran four rounds of testing with 8 program managers, the staff who set up programs."]], "template": "flow0781"}, {"name": "Service design and process mapping", "listPill": "Strong", "panelPill": "Strong match", "title": "I map the whole service, including the handoffs where it breaks", "buttons": [{"label": "Full case study", "href": "https://qcdesigns.me/p/022d282b"}, {"label": "Interactive journey map", "href": "https://qcdesignsme.github.io/mentorship-journey/"}], "quote": "Map end-to-end licensing journeys, personas, service blueprints, and current/future-state workflows across online, in-person, and staff-assisted channels; identify friction, handoffs and improvement opportunities.", "why": [["Mentor Collective", "Mapped first-time journeys for mentors and mentees from recruitment to program end, across email, text, the web portal and staff support, covering thinking, feeling, pain points, touchpoints and improvements."], ["Mentor Collective", "Point of failure: my analysis uncovered a widespread ghosting issue, so I created two more journeys for the ghosted mentor and the ghosting mentee."], ["farmers.gov", "Found a staff-assisted bottleneck upstream: producers arrived at conservation visits unprepared, before any screen was involved."]], "embed": {"src": "https://qcdesignsme.github.io/mentorship-journey/", "title": "Interactive mentorship journey map, Mentor Collective", "poster": "img/journeys.jpg", "posterAlt": "The first-year mentorship journey map for mentors and mentees, with a section on what happens when a relationship goes quiet", "cap": "Live journey map built from 14 studies (~100 participants). Explore it here.", "live": true, "pdf": "docs/mentorship-journey-map.pdf"}}, {"name": "Interaction design and prototyping", "listPill": "Strong", "panelPill": "Strong match", "title": "I turn validated needs and business rules into prototypes, then test them", "buttons": [{"label": "Full case study", "href": "https://qcdesigns.me/p/022d282b"}, {"label": "Interactive Prototype", "href": "prototype/"}], "quote": "Translate validated user needs and business rules into mobile-first user flows, wireframes, mockups, accessible interfaces, and interactive prototypes; iterate designs through review and testing.", "why": [["Mentor Collective", "Program managers worked in a legacy tool with 50%+ error rates. Testing showed they reuse tasks rather than create them, so I rebuilt the flow library-first: find, review, adjust, confirm."], ["VA.gov", "Iterated the mental health claim flow across rounds of concept testing, from an informed-choice page to opt-outs at review."]], "embed": {"src": "prototype/", "title": "Interactive prototype: Mentor Collective Add Task(s) flow, sample data", "poster": "img/admin-flow.jpg", "posterAlt": "Redesigned Add Task(s) flow: search, filters, a task table and a Selected Tasks panel", "cap": "After: a library-first flow with clear steps and inline guidance. Try it here (sample data)."}}, {"name": "Complex rules and regulated domains", "listPill": "Strong", "panelPill": "Strong match", "title": "I design where rules decide what people get", "quote": "Experience working with complex requirements or rules (e.g., permitting licensing, benefits, or other regulated domains).", "why": [["VA.gov", "Disability benefits: worked on a claim form's optional sections and evidence routing, where Veterans feared skipping a section could cost them a fair rating."], ["farmers.gov", "USDA conservation programs: proposed a step-by-step tool and simpler navigation (Fund, Manage, Conserve) for producers working through program requirements."]], "template": "plain"}, {"name": "Design systems", "listPill": "Strong", "panelPill": "Strong match", "title": "Through user research, I evolve pattern libraries into design systems", "buttons": [{"label": "VA Design System", "href": "https://design.va.gov/"}], "quote": "Experience implementing and/or working with design system.", "why": [["farmers.gov", "Usability-tested the design system with 6 designers from 4 teams: 98% task completion and 6 recommendations, from navigation to a change log."], ["VA.gov", "Tested VA multi-response patterns with Veterans and documented where each one breaks. Worked with accessibility staff so the pattern could be reused across VA."], ["This page", "Built on the Maryland Web Design System color palette."]], "images": [{"src": "img/handoff.jpg", "crop": true, "alt": "Required multi-page pattern user flow: introduction, questions, cancel, summary, edit and delete flows", "cap": "VA multi-page pattern flow."}]}, {"name": "AI-assisted prototypes and front-end code", "listPill": "Strong", "panelPill": "Strong match", "title": "I build working prototypes with AI tools and front-end code", "buttons": [{"label": "Interactive journey map", "href": "https://qcdesignsme.github.io/mentorship-journey/"}, {"label": "Interactive Prototype", "href": "prototype/"}], "quote": "Experience building functional, interactive prototypes using AI-assisted design or development tools (e.g., Figma Make, Framer, Claude); familiarity with front-end code (HTML, CSS, JavaScript).", "why": [["This page", "Built with Claude in HTML, CSS and JavaScript, from my own Figma file, and published on GitHub Pages."], ["Mentor Collective", "Rebuilt the Add Task(s) flow as a working prototype and the journey map as an interactive, accessible page, both with Claude."], ["VA.gov", "Used GitHub Copilot to find data inconsistencies, and taught teammates to use it."]]}]</script>
+<script>
+/* ---------- matcher ---------- */
+(function(){
+  var needs=JSON.parse(document.getElementById('needsData').textContent);
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var list=document.getElementById('needs'), panel=document.getElementById('panel');
+  function fig(im){
+    return '<figure><button class="zoom" type="button" data-src="'+esc(im.src)+'" aria-label="Enlarge: '+esc(im.alt)+'"><div class="frame'+(im.crop?' crop':'')+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt)+'" loading="lazy"></div></button><figcaption>'+esc(im.cap)+'</figcaption></figure>';
+  }
+  function embed(e){
+    if(!e) return '';
+    return '<figure class="embed'+(e.live?' live':'')+'"><iframe src="'+esc(e.src)+'" title="'+esc(e.title)+'" loading="lazy"></iframe>'+
+      '<div class="poster frame"><img src="'+esc(e.poster)+'" alt="'+esc(e.posterAlt)+'" loading="lazy"></div>'+
+      '<figcaption class="cap"><span>'+esc(e.cap)+'</span><span class="cap-links"><a href="'+esc(e.src)+'" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a>'+
+      (e.pdf?'<a href="'+esc(e.pdf)+'" download target="_blank" rel="noopener">Download the journey map (PDF)</a>':'')+'</span></figcaption></figure>';
+  }
+  function btns(b){
+    if(!b||!b.length) return '';
+    return '<div class="btns">'+b.map(function(x,i){return '<a class="btn'+(i===0?' solid':'')+'" href="'+esc(x.href)+'"'+(x.todo?' aria-disabled="true" title="Link to be added"':' target="_blank" rel="noopener"')+'>'+esc(x.label)+(x.todo?'':'<span class="sr"> (opens in a new tab)</span>')+'</a>';}).join('')+'</div>';
+  }
+  needs.forEach(function(n,i){
+    var b=document.createElement('button');
+    b.className='need'; b.type='button'; b.id='tab-'+i; b.setAttribute('role','tab'); b.setAttribute('aria-controls','panel');
+    b.innerHTML='<span>'+esc(n.name)+'</span><span class="pill'+(n.partial?' partial':'')+'">'+esc(n.listPill)+'</span>';
+    b.addEventListener('click',function(){select(i);});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();select((i+1)%needs.length,true);}
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();select((i-1+needs.length)%needs.length,true);}
+    });
+    list.appendChild(b);
+  });
+  function select(i,focus){
+    var n=needs[i];
+    [].forEach.call(list.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+    if(focus){list.children[i].focus();list.children[i].scrollIntoView({block:'nearest',inline:'nearest'});}
+    panel.setAttribute('aria-labelledby','tab-'+i);
+    var tpl=n.template?document.getElementById(n.template).innerHTML:'';
+    panel.innerHTML=
+      '<div class="panel-head"><div class="titles"><span class="label">Your requirement · '+esc(n.name)+'</span><h3>'+esc(n.title)+'</h3></div>'+
+      '<span class="pill'+(n.partial?' partial':'')+'">'+esc(n.panelPill)+'</span></div>'+
+      btns(n.buttons)+
+      '<p class="quoteline">From the posting: "'+esc(n.quote)+'"</p>'+
+      '<div style="display:grid;gap:12px"><span class="label">Why this matches</span><ul class="why">'+
+        n.why.map(function(w){return '<li><span class="src">'+esc(w[0])+'</span><span>'+esc(w[1])+'</span></li>';}).join('')+'</ul></div>'+
+      embed(n.embed)+(n.images||[]).map(fig).join('')+tpl+
+      '<p class="panel-foot">Match '+(i+1)+' of '+needs.length+'. Use the arrow keys or pick another requirement.</p>';
+  }
+  select(0);
+  panel.addEventListener('click',function(e){
+    var v=e.target.closest('[data-view]');
+    if(v){var box=v.closest('.concept');
+      [].forEach.call(box.querySelectorAll('[data-view]'),function(x){x.setAttribute('aria-pressed',x===v?'true':'false');});
+      [].forEach.call(box.querySelectorAll('[data-v]'),function(x){x.hidden=x.dataset.v!==v.dataset.view;});return;}
+    var a=e.target.closest('[data-act]');
+    if(a){var item=a.closest('.item'),k=a.dataset.act;item.dataset.state=k==='edit'?'open':k;
+      var s=item.querySelector('.status');if(!s){s=document.createElement('span');s.className='status';item.appendChild(s);}
+      s.textContent=k==='accepted'?'Added to the plan by the responder.':k==='dismissed'?'Dismissed by the responder. Logged so the team can review AI quality.':'Opened for editing. The responder rewrites it in their own words.';return;}
+    var d=e.target.closest('a[aria-disabled="true"]'); if(d) e.preventDefault();
+  });
+  document.addEventListener('click',function(e){
+    var d=e.target.closest('a[aria-disabled="true"]'); if(d){e.preventDefault();return;}
+    var z=e.target.closest('.zoom'); if(!z) return;
+    var lb=document.getElementById('lb'),im=document.getElementById('lbImg');
+    im.src=z.dataset.src; im.alt=z.querySelector('img').alt; if(lb.showModal) lb.showModal();
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){document.getElementById('lb').close();});
+  document.getElementById('lb').addEventListener('click',function(e){if(e.target.id==='lb')e.target.close();});
+})();
+
+/* ---------- hero animation ---------- */
+(function(){
+  var root=document.getElementById('ldr'), svg=root.querySelector('svg');
+  var $=function(id){return document.getElementById(id);};
+  var INK0=.25, INK_D=3, INK_END=INK0+INK_D, FLAG=INK_END+.05, LIGHTS=INK_END+.2, FLAM=LIGHTS+.15, CRAB=FLAM+.25, ORI=CRAB+.2, SCENE=ORI+1.4, WIND=5, END=SCENE+WIND;
+  var tot=0, strokes=[].map.call(svg.querySelectorAll('.ink'),function(p){
+    var L=p.getTotalLength(), d=L*(+p.dataset.w||1); tot+=d;
+    p.style.strokeDasharray=L+' '+L; return {p:p,L:L,d:d,last:-1};
+  });
+  /* many lines draw at once: starts are spread across the drawing window and each stroke takes 0.3-0.7s */
+  var acc=0; strokes.forEach(function(o){o.s=INK0+acc/tot*(INK_D-.7); acc+=o.d; o.e=o.s+.3+.4*Math.min(1,o.L/200);});
+  var glass=[].slice.call(svg.querySelectorAll('.glass')), marble=[].slice.call(svg.querySelectorAll('.marble'));
+  var delays=glass.map(function(g,i){return ((i*7)%11)/11*.45;});
+  var sketch=$('ldrSketch'), flam=$('ldrFlamingo'), crab=$('ldrCrab'), crabB=$('ldrCrabBody'),
+      clawL=$('ldrClawL'), flag=$('ldrFlag'), slices=[].slice.call(svg.querySelectorAll('.fslice')), clawR=$('ldrClawR'), ori=$('ldrOriole'), oriB=$('ldrOrioleBody'), wing=$('ldrWing'), note=$('ldrNote');
+  var cl=function(v){return v<0?0:v>1?1:v;}, ease=function(v){return v*v*(3-2*v);}, out=function(v){return 1-(1-v)*(1-v);};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wanted=!reduce, visible=false, running=false, done=false, t0=null, tP=0, raf;
+  var playBtn=$('ldrPlay'), pauseBtn=$('ldrPause');
+  function render(t){
+    for(var i=0;i<strokes.length;i++){var o=strokes[i];
+      var q=t<=o.s?0:t>=o.e?1:out((t-o.s)/(o.e-o.s));
+      if(q!==o.last){o.p.style.strokeDashoffset=o.L*(1-q);o.last=q;}}
+    sketch.setAttribute('opacity',(1-ease(cl((t-INK0-INK_D*.55)/(INK_D*.45)))).toFixed(3));
+    glass.forEach(function(g,i){g.style.fillOpacity=(.85*ease(cl((t-LIGHTS-delays[i])/.15))).toFixed(3);});
+    marble.forEach(function(m){m.style.fillOpacity=(.9*ease(cl((t-LIGHTS)/.25))).toFixed(3);});
+    /* the flag keeps flowing for WIND seconds after the scene, then settles over the last second */
+    var fu=out(cl((t-FLAG)/.35)), amp=fu*3.4*(1-ease(cl((t-(END-1))/1)));
+    flag.setAttribute('transform','translate(588,146) scale('+fu.toFixed(3)+',1)');
+    slices.forEach(function(s,i){var k=i/slices.length;s.setAttribute('transform','translate(0,'+(amp*k*(Math.sin(t*5.5-i*.55)+.35*Math.sin(t*9.3-i*.95))).toFixed(2)+')');});
+    var f=cl((t-FLAM)/.3), fw=t>FLAM+.3?Math.sin((t-FLAM-.3)*18)*6*Math.max(0,1-(t-FLAM-.3)/.6):0;
+    flam.setAttribute('transform','translate(0,'+(60*(1-out(f))).toFixed(1)+') rotate('+fw.toFixed(1)+' 178 312)');
+    var c=cl((t-CRAB)/.55), walking=c>0&&c<1;
+    crab.setAttribute('transform','translate('+(260*(1-out(c))).toFixed(1)+',0)');
+    crabB.setAttribute('transform','translate(0,'+(walking?Math.abs(Math.sin(t*56))*-1.6:0).toFixed(2)+')');
+    var snap=c>=1?Math.sin((t-CRAB-.55)*28)*14*Math.max(0,1-(t-CRAB-.55)/.7):0;
+    clawL.setAttribute('transform','rotate('+(-snap).toFixed(1)+' 456 320)'); clawR.setAttribute('transform','rotate('+snap.toFixed(1)+' 480 320)');
+    var b=cl((t-ORI)/.7), u=out(b), ox=340*(1-u), oy=-80*(1-u)+(-50*Math.sin(Math.PI*u))*(1-u);
+    var landed=t-ORI-.7, hop=landed>.25&&landed<.4?-4*Math.sin((landed-.25)/.15*Math.PI):0;
+    ori.setAttribute('transform','translate('+ox.toFixed(1)+','+(oy+hop).toFixed(1)+')');
+    oriB.setAttribute('transform',landed>0?'rotate('+(Math.sin(landed*20)*5*Math.max(0,1-landed*2)).toFixed(1)+' 300 40)':'');
+    wing.setAttribute('transform',b>0&&b<1?'rotate('+(Math.sin(t*34)*40).toFixed(1)+' 298 29)':'');
+    note.setAttribute('opacity',landed>.35?cl(1-(landed-.8)/.3).toFixed(2):0);
+    note.setAttribute('transform','translate(0,'+(landed>.35?-(landed-.35)*16:0).toFixed(1)+')');
+  }
+  function frame(now){
+    if(t0===null)t0=now-tP*1000;
+    var t=Math.min((now-t0)/1000,END); tP=t; render(t);
+    if(t>=END){done=true;wanted=false;running=false;ui();return;}
+    if(running)raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    var go=wanted&&visible&&!done;
+    if(go&&!running){running=true;t0=null;raf=requestAnimationFrame(frame);}
+    if(!go&&running){running=false;cancelAnimationFrame(raf);}
+    ui();
+  }
+  function ui(){
+    var playing=wanted&&!done;
+    playBtn.disabled=playing; pauseBtn.disabled=!playing;
+    playBtn.querySelector('.i-play').toggleAttribute('hidden',done); playBtn.querySelector('.i-replay').toggleAttribute('hidden',!done); playBtn.title=done?'Replay':'Play';
+    playBtn.setAttribute('aria-label',(done?'Replay':'Play')+' animation');
+  }
+  playBtn.addEventListener('click',function(){if(done){done=false;tP=0;} wanted=true; sync(); pauseBtn.focus();});
+  pauseBtn.addEventListener('click',function(){wanted=false; sync(); playBtn.focus();});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync();}).observe(root);
+  else visible=true;
+  if(reduce){tP=END;done=true;render(END);} else render(0);
+  sync();
+  window.__seek=function(t){wanted=false;sync();tP=t;render(t);};
+})();
+</script>
+</body>
+</html>
