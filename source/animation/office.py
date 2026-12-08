@@ -19,6 +19,7 @@ def ink(d,cls='',w=1.0): emit(f'<path class="ink {cls}" data-w="{w}" d="{d}"/>')
 def sketch(d): sk.append(f'<path class="sk" d="{d}"/>')
 def rectd(x,y,w,h): return f"M{f(x)} {f(y)}H{f(x+w)}V{f(y+h)}H{f(x)}Z"
 def circ(cx,cy,r): return f"M{f(cx-r)} {f(cy)}a{f(r)} {f(r)} 0 1 0 {f(2*r)} 0a{f(r)} {f(r)} 0 1 0 {f(-2*r)} 0"
+def paint(d,c): emit(f'<path class="marble fill-{c}" d="{d}"/>')
 def glass(x,y,w,h,i): emit(f'<rect class="glass" data-i="{i}" x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}"/>')
 
 # ---- room: ceiling, floor, wainscot ----
@@ -27,7 +28,7 @@ ink(wob(6,G,654,G,1.2),'',1.2); ink(wob(6,332,654,332,1.2),'',1)
 ink(''.join(wob(x,G+3,x-6,329,.3) for x in range(40,650,64)),'',.4)
 ink(wob(6,252,104,252,.6)+wob(160,252,176,252,.3)+wob(226,252,244,252,.3)+wob(556,252,654,252,.6),'',.8)
 hatch=''.join(wob(x,256+random.uniform(0,3),x+random.uniform(-.6,.6),G-3,.3) for x in list(range(10,108,6))+list(range(170,182,6))+list(range(560,580,6))+list(range(600,652,6)))
-ink(hatch,'h',.25)
+ink(hatch,'h red',.25)
 sketch(f"M6 {G}H654"); sketch("M6 8H654"); sketch("M6 252H654")
 
 # ---- tall windows on the left wall ----
@@ -40,61 +41,61 @@ for i,x in enumerate((20,82)):
 
 # ---- hanging sign; the oriole lands on its top edge ----
 ink(wob(214,8,214,41,.3)+wob(406,8,406,41,.3),'',.6)
-ink(rectd(190,41,240,34),'',1.1); ink(rectd(194,45,232,26),'',.5)
+paint(rectd(190,41,240,34),'gold'); ink(rectd(190,41,240,34),'',1.1); ink(rectd(194,45,232,26),'red',.5)
 sketch(rectd(190,41,240,34))
-emit('<text class="marble" x="310" y="55.5" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.6" font-family="DM Sans, Arial, sans-serif">OCCUPATIONAL &amp;</text>')
-emit('<text class="marble" x="310" y="68" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" font-family="DM Sans, Arial, sans-serif">PROFESSIONAL LICENSING</text>')
+emit('<text class="marble txt-black" x="310" y="55.5" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.6" font-family="DM Sans, Arial, sans-serif">OCCUPATIONAL &amp;</text>')
+emit('<text class="marble txt-black" x="310" y="68" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.4" font-family="DM Sans, Arial, sans-serif">PROFESSIONAL LICENSING</text>')
 
 # ---- pendant lamps ----
 for i,x in enumerate((150,480)):
     ink(wob(x,8,x,24,.2),'',.5)
-    ink(f"M{x-13} 36Q{x} 18 {x+13} 36Z",'',.9)
+    paint(f"M{x-13} 36Q{x} 18 {x+13} 36Z",'red'); ink(f"M{x-13} 36Q{x} 18 {x+13} 36Z",'',.9)
     emit(f'<ellipse class="glass" data-i="{2+i}" cx="{x}" cy="39" rx="5" ry="3.4"/>')
     ink(f"M{x-5} 39a5 3.4 0 1 0 10 0",'',.5)
 
 # ---- wall clock and "now serving" board ----
-ink(circ(530,60,14),'',1); ink(circ(530,60,16.5),'',.4)
+paint(circ(530,60,14),'white'); ink(circ(530,60,14),'',1); ink(circ(530,60,16.5),'red',.6)
 ink(f"M530 60V49M530 60L538 64",'',.8)
 ink(''.join(wob(530+12*math.cos(a),60+12*math.sin(a),530+14*math.cos(a),60+14*math.sin(a),.1) for a in [k*math.pi/6 for k in range(12)]),'',.3)
-ink(rectd(456,96,92,28),'',1); sketch(rectd(456,96,92,28))
+paint(rectd(456,96,92,28),'black'); ink(rectd(456,96,92,28),'',1); sketch(rectd(456,96,92,28))
 emit('<text class="marble" x="502" y="108" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.2" font-family="DM Sans, Arial, sans-serif">NOW SERVING</text>')
 emit('<text class="glasstxt" x="502" y="120" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" font-family="DM Sans, Arial, sans-serif">A42</text>')
 
 # ---- the clerk, behind the counter (drawn before the counter so the counter covers the waist) ----
 cx=400
 ink(circ(cx,138,15),'',1)
-ink(f"M385 136Q384 120 {cx} 119Q416 120 415 136Q409 126 397 128Q390 131 385 136",'',1)
+paint(f"M385 136Q384 120 {cx} 119Q416 120 415 136Q409 126 397 128Q390 131 385 136Z",'black'); ink(f"M385 136Q384 120 {cx} 119Q416 120 415 136Q409 126 397 128Q390 131 385 136",'',1)
 ink(rectd(390.5,132.5,7.5,5.5)+rectd(402,132.5,7.5,5.5)+"M398 135H402",'',.6)
 ink("M394 146Q400 150.5 406 146",'',.7)
 ink("M396 153V159M404 153V159",'',.7)
-ink("M379 171Q381 160 400 159Q419 160 421 171L425 222H375Z",'',1)
-ink("M392 160L400 176L408 160",'',.7)
-ink("M393 162L400 189L407 162"+rectd(396,189,8,10),'',.5)
+paint("M379 171Q381 160 400 159Q419 160 421 171L425 222H375Z",'red'); ink("M379 171Q381 160 400 159Q419 160 421 171L425 222H375Z",'',1)
+paint("M392 160L400 176L408 160Z",'white'); ink("M392 160L400 176L408 160",'',.7)
+ink("M393 162L400 189L407 162",'',.6); paint(rectd(396,189,8,10),'white'); ink(rectd(396,189,8,10),'',.5)
 ink("M421 172Q431 200 425 218",'',.9)
 ink("M380 171Q352 186 322 206",'',.9); ink(circ(318.5,207.5,3.5),'',.5)
 sketch(rectd(375,119,50,103))
 
 # ---- counter ----
-emit(f'<path class="marble ink" data-w="0.8" d="{rectd(244,214,312,8)}"/>')
+paint(rectd(244,214,312,8),'red'); ink(rectd(244,214,312,8),'',.8)
 ink(rectd(250,222,298,90),'',1.2)
-for x in range(262,540,58): ink(rectd(x,236,46,64),'',.6)
+for x in range(262,540,58): paint(rectd(x,236,46,64),'gold'); ink(rectd(x,236,46,64),'',.6)
 ink(''.join(wob(x+6,242+random.uniform(0,2),x+40,242+random.uniform(0,2),.3)+wob(x+6,294,x+40,294,.3) for x in range(262,540,58)),'h',.25)
 sketch(rectd(244,214,312,98))
 # monitor (back side), pen cup and desk bell on the counter
-ink(rectd(452,176,54,38)+"M479 214V208M470 214H488",'',.8)
-ink("M282 214Q290 200 298 214M290 200V197",'',.7)
+paint(rectd(452,176,54,38),'black'); ink(rectd(452,176,54,38)+"M479 214V208M470 214H488",'',.8)
+paint("M282 214Q290 200 298 214Z",'gold'); ink("M282 214Q290 200 298 214M290 200V197",'',.7)
 ink(rectd(520,200,12,14)+"M523 200L520 190M528 200L531 188",'',.5)
 
 # ---- the applicant, a small-business owner in an apron (own group so she can do a happy bounce) ----
 group='applicant'
 ink(circ(200,132,15),'',1)
-ink("M186 129Q187 114 200 113Q214 114 215 129Q206 120 194 122Q189 124 186 129",'',1)
+paint("M186 129Q187 114 200 113Q214 114 215 129Q206 120 194 122Q189 124 186 129Z",'black'); ink("M186 129Q187 114 200 113Q214 114 215 129Q206 120 194 122Q189 124 186 129",'',1)
 ink("M213 121Q229 127 223 147",'',.8)
 ink("M195 131v1.6M205 131v1.6",'',.6)
 ink("M195.5 139Q200.5 143.5 205.5 139",'',.7)
 ink("M196 147V153M204 147V153",'',.7)
 ink("M183 161Q185 153 200 152Q215 153 217 161L221 234H179Z",'',1)
-ink("M188 176H212L215 232H185ZM190 176L194 154M210 176L206 154"+rectd(194,198,12,10),'',.7)
+paint("M188 176H212L215 232H185Z",'gold'); ink("M188 176H212L215 232H185ZM190 176L194 154M210 176L206 154"+rectd(194,198,12,10),'',.7)
 ink("M184 163Q175 192 179 222",'',.9); ink(circ(179,225,3),'',.5)
 ink("M216 163Q234 182 244 200",'',.9); ink(circ(246,203,3.5),'',.5)
 ink("M184 234L184 304H198L200 246L202 304H216L216 234",'',1)
@@ -105,7 +106,7 @@ sketch(rectd(178,113,46,197))
 # ---- queue stanchions and rope ----
 for x in (112,152):
     ink(f"M{x} 266V308"+circ(x,263,3)+f"M{x-8} 311Q{x} 305 {x+8} 311",'',.8)
-ink("M115 268Q132 284 149 268",'',.6)
+ink("M115 268Q132 284 149 268",'red thick',.6)
 
 # ---- Maryland flag on an indoor pole at the right ----
 FX,FY,FW,FH=588,146,66,44

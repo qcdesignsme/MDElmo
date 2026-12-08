@@ -80,6 +80,27 @@ section{padding:48px 0}
 .ldr .glass{fill:#FFBE2E;fill-opacity:0}
 .ldr .marble{fill:#fff;fill-opacity:0}
 .ldr .glasstxt{fill:#FFBE2E;fill-opacity:0}
+/* grey hero: black ink with Maryland red and gold (contrast: #1B1B1B on #E6E6E6 is ~13.6:1) */
+.herowrap{--focus:#1B1B1B;background:#E6E6E6;color:#1B1B1B}
+.top nav a{color:#1B1B1B;border-bottom-color:rgba(27,27,27,.4)}
+.top nav a:hover{border-color:#1B1B1B}
+.hero h1{color:#1B1B1B}
+.ldr .ink,.ldr .sk{stroke:#1B1B1B}
+.ldr .ink.red{stroke:#C8102E}
+.ldr .ink.h.red{opacity:.6}
+.ldr .ink.thick{stroke-width:2.5}
+.ldr .sk{opacity:.35}
+.ldr .glass{fill:#FFC838}
+.ldr .marble.fill-red{fill:#C8102E}
+.ldr .marble.fill-gold{fill:#EAAA00}
+.ldr .marble.fill-black{fill:#1B1B1B}
+.ldr .marble.fill-white{fill:#FFFFFF}
+.ldr .marble.txt-black{fill:#1B1B1B}
+.ldr .glasstxt{fill:#FFC838}
+.ldr-ctl{color:#1B1B1B;background:rgba(27,27,27,.05);border-color:rgba(27,27,27,.45)}
+.ldr-ctl:hover:not(:disabled){color:#1B1B1B;border-color:#1B1B1B;background:rgba(27,27,27,.1)}
+.ldr-ctl:focus-visible{outline-color:#1B1B1B}
+
 
 /* projects */
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
