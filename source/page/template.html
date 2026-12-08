@@ -79,6 +79,7 @@ section{padding:48px 0}
 .ldr .sk{stroke-width:1;opacity:.3;stroke-dasharray:3 5}
 .ldr .glass{fill:#FFBE2E;fill-opacity:0}
 .ldr .marble{fill:#fff;fill-opacity:0}
+.ldr .glasstxt{fill:#FFBE2E;fill-opacity:0}
 
 /* projects */
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -222,7 +223,7 @@ dialog .close{position:absolute;top:8px;right:8px}
 
 <div class="hero">
   <div class="anim-col">
-    <div class="ldr" id="ldr" role="img" aria-label="Animation: a faint pencil sketch of three Baltimore rowhouses is quickly inked in, down to the brick, the arched windows and the white marble stoops. Then the windows light up, a pink lawn flamingo pops up from the shrubs, a crab scuttles onto the sidewalk, and an oriole lands on the cornice and sings, while a Maryland flag unfurls on a pole on the right and keeps flowing in the wind for a few seconds.">
+    <div class="ldr" id="ldr" role="img" aria-label="Animation: a faint pencil sketch of a state licensing office is quickly inked in: tall windows, a hanging sign that reads Occupational and Professional Licensing, and a long service counter. The lamps and windows light up, and a clerk hands a new business license across the counter to a small-business owner in an apron, who gets a green check mark and bounces with joy. A crab scuttles across the floor, an oriole lands on the sign and sings, and a Maryland flag unfurls on an indoor pole.">
       <div aria-hidden="true">{{STAGE}}</div>
     </div>
     <div class="ldr-ctls" role="group" aria-label="Animation controls">
@@ -342,7 +343,7 @@ dialog .close{position:absolute;top:8px;right:8px}
   </div>
 </section>
 
-<footer class="page">Project details summarize my own work and team research reports. Screens and maps come from my own case studies. Colors follow the Maryland Web Design System palette. The rowhouse drawing is my own illustration.</footer>
+<footer class="page">Project details summarize my own work and team research reports. Screens and maps come from my own case studies. Colors follow the Maryland Web Design System palette. The licensing office drawing is my own illustration of a generic office, not a photo of a real one.</footer>
 </main>
 
 <dialog id="lb" aria-label="Enlarged image">
@@ -465,7 +466,7 @@ dialog .close{position:absolute;top:8px;right:8px}
 (function(){
   var root=document.getElementById('ldr'), svg=root.querySelector('svg');
   var $=function(id){return document.getElementById(id);};
-  var INK0=.25, INK_D=3, INK_END=INK0+INK_D, FLAG=INK_END+.05, LIGHTS=INK_END+.2, FLAM=LIGHTS+.15, CRAB=FLAM+.25, ORI=CRAB+.2, SCENE=ORI+1.4, WIND=5, END=SCENE+WIND;
+  var INK0=.25, INK_D=3, INK_END=INK0+INK_D, FLAG=INK_END+.05, LIGHTS=INK_END+.2, CARD=LIGHTS+.25, CRAB=CARD+1.25, ORI=CRAB+.2, SCENE=ORI+1.4, WIND=5, END=SCENE+WIND;
   var tot=0, strokes=[].map.call(svg.querySelectorAll('.ink'),function(p){
     var L=p.getTotalLength(), d=L*(+p.dataset.w||1); tot+=d;
     p.style.strokeDasharray=L+' '+L; return {p:p,L:L,d:d,last:-1};
@@ -474,7 +475,7 @@ dialog .close{position:absolute;top:8px;right:8px}
   var acc=0; strokes.forEach(function(o){o.s=INK0+acc/tot*(INK_D-.7); acc+=o.d; o.e=o.s+.3+.4*Math.min(1,o.L/200);});
   var glass=[].slice.call(svg.querySelectorAll('.glass')), marble=[].slice.call(svg.querySelectorAll('.marble'));
   var delays=glass.map(function(g,i){return ((i*7)%11)/11*.45;});
-  var sketch=$('ldrSketch'), flam=$('ldrFlamingo'), crab=$('ldrCrab'), crabB=$('ldrCrabBody'),
+  var sketch=$('ldrSketch'), card=$('ldrCard'), stamp=$('ldrStamp'), appl=$('ldrApplicant'), gtxt=[].slice.call(svg.querySelectorAll('.glasstxt')), crab=$('ldrCrab'), crabB=$('ldrCrabBody'),
       clawL=$('ldrClawL'), flag=$('ldrFlag'), slices=[].slice.call(svg.querySelectorAll('.fslice')), clawR=$('ldrClawR'), ori=$('ldrOriole'), oriB=$('ldrOrioleBody'), wing=$('ldrWing'), note=$('ldrNote');
   var cl=function(v){return v<0?0:v>1?1:v;}, ease=function(v){return v*v*(3-2*v);}, out=function(v){return 1-(1-v)*(1-v);};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -491,8 +492,15 @@ dialog .close{position:absolute;top:8px;right:8px}
     var fu=out(cl((t-FLAG)/.35)), amp=fu*3.4*(1-ease(cl((t-(END-1))/1)));
     flag.setAttribute('transform','translate(588,146) scale('+fu.toFixed(3)+',1)');
     slices.forEach(function(s,i){var k=i/slices.length;s.setAttribute('transform','translate(0,'+(amp*k*(Math.sin(t*5.5-i*.55)+.35*Math.sin(t*9.3-i*.95))).toFixed(2)+')');});
-    var f=cl((t-FLAM)/.3), fw=t>FLAM+.3?Math.sin((t-FLAM-.3)*18)*6*Math.max(0,1-(t-FLAM-.3)/.6):0;
-    flam.setAttribute('transform','translate(0,'+(60*(1-out(f))).toFixed(1)+') rotate('+fw.toFixed(1)+' 178 312)');
+    gtxt.forEach(function(g){g.style.fillOpacity=ease(cl((t-LIGHTS-.3)/.2)).toFixed(3);});
+    /* the license appears in the clerk's hand, arcs over the counter, then gets a check mark */
+    var a=cl((t-CARD)/.15), m=out(cl((t-CARD-.15)/.6));
+    card.setAttribute('opacity',a.toFixed(2));
+    card.setAttribute('transform','translate('+(318-72*m).toFixed(1)+','+(203-16*Math.sin(Math.PI*m)-2*m).toFixed(1)+') rotate('+(-8*Math.sin(Math.PI*m)).toFixed(1)+') scale('+(.6+.4*out(a))+')');
+    var st=cl((t-CARD-.85)/.25), sc=st>=1?1:out(st)*(1+.35*Math.sin(Math.PI*st));
+    stamp.setAttribute('transform','translate(11 7) scale('+sc.toFixed(3)+') translate(-11 -7)');
+    var j=t-CARD-.95, hop=j>0&&j<.5?-5*Math.abs(Math.sin(j/.5*2*Math.PI)):0;
+    appl.setAttribute('transform','translate(0,'+hop.toFixed(2)+')');
     var c=cl((t-CRAB)/.55), walking=c>0&&c<1;
     crab.setAttribute('transform','translate('+(260*(1-out(c))).toFixed(1)+',0)');
     crabB.setAttribute('transform','translate(0,'+(walking?Math.abs(Math.sin(t*56))*-1.6:0).toFixed(2)+')');
